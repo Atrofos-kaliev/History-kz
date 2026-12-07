@@ -357,6 +357,63 @@ footer { border-top: 1px solid var(--card-border); max-width: 1240px; margin: 0 
   .to-top { right: 14px; bottom: 14px; width: 44px; height: 44px; }
 }
 
+
+/* ============ ОЗВУЧКА ============ */
+.listen-btn {
+  font-family: var(--sans); font-weight: 700; font-size: 14px;
+  padding: 10px 18px 10px 14px; border-radius: 24px; border: 2px solid var(--primary);
+  color: var(--primary); background: transparent; display: inline-flex; align-items: center; gap: 8px;
+  transition: background .2s, color .2s;
+}
+.listen-btn:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.card.is-playing .listen-btn { background: var(--primary); color: #fff; }
+[data-theme="dark"] .card.is-playing .listen-btn { color: #0e171f; }
+.answer p.reading { background: color-mix(in srgb, var(--primary) 9%, transparent); border-radius: 8px; box-shadow: -10px 0 0 color-mix(in srgb, var(--primary) 9%, transparent), 10px 0 0 color-mix(in srgb, var(--primary) 9%, transparent); }
+.answer .main-point.reading { background: linear-gradient(90deg, var(--gold-soft), color-mix(in srgb, var(--primary) 9%, transparent)); box-shadow: none; }
+.voice-box { margin: 0 0 18px; padding: 12px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card); }
+.voice-box label { display: block; font-family: var(--sans); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.3px; color: var(--muted); margin-bottom: 6px; }
+.voice-box select {
+  width: 100%; font-family: var(--sans); font-size: 13px; padding: 7px 8px; border-radius: 8px;
+  border: 1px solid var(--card-border); background: var(--bg); color: var(--text);
+}
+.voice-box .voice-note { font-family: var(--sans); font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.player {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60;
+  width: min(720px, calc(100vw - 24px));
+  display: flex; align-items: center; gap: 8px;
+  background: #11283a; color: #f1ebdd; border: 1px solid rgba(201, 162, 63, .45);
+  border-radius: 14px; padding: 10px 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+  font-family: var(--sans);
+}
+[data-theme="dark"] .player { background: #18232d; }
+.player[hidden] { display: none; }
+.player-info { flex: 1; min-width: 0; cursor: pointer; }
+.player-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player-title b { color: #d4b46a; margin-right: 6px; }
+.player-prog { height: 3px; background: rgba(255, 255, 255, .15); border-radius: 2px; margin-top: 7px; overflow: hidden; }
+.player-prog div { height: 100%; width: 0; background: var(--gold); transition: width .3s; }
+.p-btn {
+  flex: none; width: 38px; height: 38px; border-radius: 10px; border: 0;
+  background: transparent; color: #f1ebdd; display: grid; place-items: center;
+}
+.p-btn:hover { background: rgba(255, 255, 255, .1); }
+.p-btn.main { background: var(--gold); color: #11283a; }
+.p-btn.main:hover { background: #d9b65a; }
+.player select {
+  flex: none; font-family: var(--sans); font-size: 12.5px; font-weight: 700; padding: 6px 4px; border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .2); background: transparent; color: #f1ebdd;
+}
+.player select option { color: #222; }
+body.has-player .to-top { bottom: 92px; }
+body.has-player footer { padding-bottom: 110px; }
+@media (max-width: 640px) {
+  .player { bottom: 10px; padding: 8px; gap: 4px; }
+  .p-btn { width: 34px; height: 34px; }
+  .player-title { font-size: 12px; }
+  body.has-player .to-top { bottom: 80px; }
+}
+@media print { .player, .listen-btn, .voice-box { display: none !important; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
@@ -407,6 +464,11 @@ footer { border-top: 1px solid var(--card-border); max-width: 1240px; margin: 0 
       <button class="chip-btn" id="expandAll">Развернуть все</button>
       <button class="chip-btn" id="collapseAll">Свернуть все</button>
     </div>
+    <div class="voice-box" id="voiceBox">
+      <label for="voiceSelect">Голос озвучки</label>
+      <select id="voiceSelect"></select>
+      <div class="voice-note" id="voiceNote">Нажми «Слушать» в любом ответе.</div>
+    </div>
     <nav id="toc"></nav>
   </aside>
 
@@ -425,6 +487,22 @@ footer { border-top: 1px solid var(--card-border); max-width: 1240px; margin: 0 
 <footer>
   История Казахстана — ответы на экзамен · 90 вопросов
 </footer>
+
+
+<div class="player" id="player" hidden>
+  <button class="p-btn" id="pPrev" aria-label="Предыдущий вопрос" title="Предыдущий вопрос"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5.5v13a1 1 0 0 1-1.5.86L9 13.5v-3l9.5-5.86A1 1 0 0 1 20 5.5z"/></svg></button>
+  <button class="p-btn main" id="pPlay" aria-label="Пауза" title="Пауза / продолжить"></button>
+  <button class="p-btn" id="pNext" aria-label="Следующий вопрос" title="Следующий вопрос"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5.5v13a1 1 0 0 0 1.5.86L15 13.5v-3L5.5 4.64A1 1 0 0 0 4 5.5z"/></svg></button>
+  <div class="player-info" id="pInfo" title="Перейти к вопросу">
+    <div class="player-title" id="pTitle"></div>
+    <div class="player-prog"><div id="pProg"></div></div>
+  </div>
+  <select id="pRate" aria-label="Скорость чтения" title="Скорость">
+    <option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option>
+    <option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option>
+  </select>
+  <button class="p-btn" id="pStop" aria-label="Остановить" title="Остановить"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 
 <button class="to-top" id="toTop" aria-label="Наверх"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
 
@@ -1372,6 +1450,7 @@ footer { border-top: 1px solid var(--card-border); max-width: 1240px; margin: 0 
     var answer = el('div', 'answer',
       answers[n] || '<p class="pending-note">Ответ на этот вопрос ещё готовится и скоро появится здесь.</p>');
     var foot = el('div', 'card-foot',
+      '<button class="listen-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span>Слушать</span></button>' +
       '<button class="learn-btn" type="button"></button>' +
       '<button class="collapse-btn" type="button">Свернуть ↑</button>');
     inner.appendChild(answer);
@@ -1426,6 +1505,10 @@ footer { border-top: 1px solid var(--card-border); max-width: 1240px; margin: 0 
     if (e.target.closest('.learn-mini') || e.target.closest('.learn-btn')) {
       e.stopPropagation();
       toggleLearned(n);
+      return;
+    }
+    if (e.target.closest('.listen-btn')) {
+      if (tts.n === n && !tts.paused) { ttsPause(); } else if (tts.n === n && tts.paused) { ttsResume(); } else { ttsPlay(n); }
       return;
     }
     if (e.target.closest('.collapse-btn')) {
@@ -1601,6 +1684,217 @@ footer { border-top: 1px solid var(--card-border); max-width: 1240px; margin: 0 
     toTop.classList.toggle('show', window.scrollY > 700);
   }, { passive: true });
   toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+
+  /* ---------- Озвучка (голоса браузера) ---------- */
+  var ICON_PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  var ICON_PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  var synth = window.speechSynthesis;
+  var tts = { n: 0, chunks: [], idx: 0, paused: false, token: 0, voice: null, voices: [],
+              rate: parseFloat(store.get('hkz-rate')) || 1 };
+  var player = document.getElementById('player');
+  var pPlay = document.getElementById('pPlay');
+  var pTitle = document.getElementById('pTitle');
+  var pProg = document.getElementById('pProg');
+  var pRate = document.getElementById('pRate');
+  var voiceSelect = document.getElementById('voiceSelect');
+  var voiceNote = document.getElementById('voiceNote');
+  pRate.value = String(tts.rate);
+  if (!pRate.value) pRate.value = '1';
+
+  var FEMALE = /milena|милена|svetlana|светлана|irina|ирина|ekaterina|екатерина|katya|катя|dariya|daria|дарья|alyona|alena|алёна|алена|anna|анна|elena|елена|tatyana|татьяна|olga|ольга|polina|полина|oksana|оксана|female|женск|google русский|google russian/i;
+  var MALE = /pavel|павел|dmitr|дмитр|yuri|юрий|maxim|максим|aleksandr|alexander|александр|filipp|филипп|nikolai|николай|artem|артём|artyom|male|мужск/i;
+  function voiceScore(v) {
+    var sc = 0, name = v.name + ' ' + (v.voiceURI || '');
+    if (FEMALE.test(name)) sc += 10;
+    if (MALE.test(name) && !/female/i.test(name)) sc -= 20;
+    if (/natural|neural|online|premium|enhanced|улучш/i.test(name)) sc += 3;
+    if (/^ru[-_]RU/i.test(v.lang)) sc += 1;
+    return sc;
+  }
+  function loadVoices() {
+    if (!synth) return;
+    var all = synth.getVoices() || [];
+    var ru = all.filter(function (v) { return /^ru/i.test(v.lang); });
+    ru.sort(function (a, b) { return voiceScore(b) - voiceScore(a); });
+    tts.voices = ru;
+    voiceSelect.innerHTML = '';
+    if (!ru.length) {
+      voiceSelect.innerHTML = '<option>Русский голос не найден</option>';
+      voiceNote.textContent = all.length ? 'В этом браузере нет русского голоса. Попробуй Chrome, Edge или Safari.' : 'Голоса ещё загружаются…';
+      tts.voice = null;
+      return;
+    }
+    var saved = store.get('hkz-voice');
+    ru.forEach(function (v, i) {
+      var o = document.createElement('option');
+      o.value = v.voiceURI || v.name;
+      o.textContent = v.name.replace(/Microsoft |Google |\(.*?\)/g, '').trim() + (voiceScore(v) >= 10 ? ' · женский' : '');
+      voiceSelect.appendChild(o);
+    });
+    var pick = ru.filter(function (v) { return (v.voiceURI || v.name) === saved; })[0] || ru[0];
+    tts.voice = pick;
+    voiceSelect.value = pick.voiceURI || pick.name;
+    voiceNote.textContent = voiceScore(pick) >= 10 ? 'Выбран женский голос. Нажми «Слушать» в любом ответе.'
+      : 'Женский голос в этом браузере не найден — выбран доступный. Можно сменить в списке.';
+  }
+  if (synth) {
+    loadVoices();
+    if ('onvoiceschanged' in synth) synth.addEventListener('voiceschanged', loadVoices);
+    setTimeout(loadVoices, 700);
+    setTimeout(loadVoices, 2500);
+  } else {
+    voiceSelect.innerHTML = '<option>Недоступно</option>';
+    voiceNote.textContent = 'Этот браузер не умеет озвучивать текст. Попробуй Chrome, Edge или Safari.';
+  }
+  voiceSelect.addEventListener('change', function () {
+    var v = tts.voices.filter(function (x) { return (x.voiceURI || x.name) === voiceSelect.value; })[0];
+    if (v) { tts.voice = v; store.set('hkz-voice', voiceSelect.value); if (tts.n && !tts.paused) restartChunk(); }
+  });
+  pRate.addEventListener('change', function () {
+    tts.rate = parseFloat(pRate.value) || 1; store.set('hkz-rate', String(tts.rate));
+    if (tts.n && !tts.paused) restartChunk();
+  });
+
+  var ROMAN_MAP = { I: 1, V: 5, X: 10, L: 50 };
+  function romanToInt(r) {
+    var sum = 0;
+    for (var i = 0; i < r.length; i++) {
+      var a = ROMAN_MAP[r[i]], b = ROMAN_MAP[r[i + 1]] || 0;
+      sum += a < b ? -a : a;
+    }
+    return sum;
+  }
+  function speakable(t) {
+    var ORD = { I: 'Первый', II: 'Второй', III: 'Третий', IV: 'Четвёртый', V: 'Пятый' };
+    return t
+      .replace(/([А-ЯЁ][а-яё]+) (I{1,3}|IV|V)(?![A-Za-z])/g, function (m, name, r) {
+        var w = ORD[r];
+        if (/[ая]$/.test(name)) w = w.replace(/(ый|ой|ий)$/, function (e) { return e === 'ий' ? 'его' : 'ого'; });
+        else if (/(ем|ом)$/.test(name)) w = w.replace(/(ый|ой|ий)$/, 'ым');
+        return name + ' ' + w;
+      })
+      .replace(/(^|\s)(I{1,3}|IV|V) (?=[А-ЯЁ][а-яё]*(?:ский|ская|ское|ий|ая|ое)(?=[\s,.]|$))/g, function (m, sp, r) { return sp + ORD[r] + ' '; })
+      .replace(/\b([IVXL]{1,6})\b/g, function (m) { return /^(?=[IVXL])L?X{0,3}(IX|IV|V?I{0,3})$/.test(m) ? String(romanToInt(m)) : m; })
+      .replace(/до н\.\s?э\./g, 'до нашей эры')
+      .replace(/н\.\s?э\./g, 'нашей эры')
+      .replace(/(\d)\s?гг\./g, '$1 годы').replace(/\bгг\./g, 'годы')
+      .replace(/(\d)\s?вв\./g, '$1 века').replace(/\bвв\./g, 'века')
+      .replace(/(\d)\s?в\.(\s|$|,|\))/g, function (m, d, after) { return d + ' век' + (after === '' ? '.' : after); })
+      .replace(/(\d)\s?г\.(\s|$|,|\))/g, function (m, d, after) { return d + ' год' + (after === '' ? '.' : after); })
+      .replace(/(\d)\s?млн(?=[\s,.;:)]|$)/g, '$1 миллионов').replace(/(\d)\s?млрд(?=[\s,.;:)]|$)/g, '$1 миллиардов')
+      .replace(/(\d)\s?тыс\./g, '$1 тысяч').replace(/(\d)\s?км(?=[\s,.;:)]|$)/g, '$1 километров').replace(/(\d)\s?га(?=[\s,.;:)]|$)/g, '$1 гектаров')
+      .replace(/обл\./g, 'область')
+      .replace(/(\d)–(\d)/g, '$1 — $2')
+      .replace(/[«»"]/g, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function splitSentences(text) {
+    var parts = text.match(/[^.!?…]+(?:[.!?…]+|$)/g) || [text];
+    var out = [];
+    parts.forEach(function (s) {
+      s = s.trim();
+      if (!s) return;
+      while (s.length > 220) {
+        var cut = s.lastIndexOf(', ', 200);
+        if (cut < 60) cut = s.lastIndexOf(' ', 200);
+        if (cut < 60) cut = 200;
+        out.push(s.slice(0, cut + 1).trim());
+        s = s.slice(cut + 1).trim();
+      }
+      if (s) out.push(s);
+    });
+    return out;
+  }
+  function buildChunks(n) {
+    var chunks = [{ p: -1, text: 'Вопрос ' + n + '. ' + speakable(Q[n - 1]) }];
+    var ps = cards[n].querySelectorAll('.answer p');
+    ps.forEach(function (p, i) {
+      splitSentences(speakable(p.textContent)).forEach(function (t) { chunks.push({ p: i, text: t }); });
+    });
+    return chunks;
+  }
+  function markParagraph() {
+    document.querySelectorAll('.answer p.reading').forEach(function (p) { p.classList.remove('reading'); });
+    var c = tts.chunks[tts.idx];
+    if (!c || c.p < 0 || !tts.n) return;
+    var p = cards[tts.n].querySelectorAll('.answer p')[c.p];
+    if (p) p.classList.add('reading');
+  }
+  function renderPlayer() {
+    var on = !!tts.n;
+    player.hidden = !on;
+    document.body.classList.toggle('has-player', on);
+    Object.keys(cards).forEach(function (k) {
+      var c = cards[k], playing = on && +k === tts.n;
+      c.classList.toggle('is-playing', playing && !tts.paused);
+      var b = c.querySelector('.listen-btn');
+      b.innerHTML = (playing && !tts.paused ? ICON_PAUSE : ICON_PLAY) +
+        '<span>' + (playing ? (tts.paused ? 'Продолжить' : 'Пауза') : 'Слушать') + '</span>';
+    });
+    if (!on) return;
+    pTitle.innerHTML = '<b>' + tts.n + '</b>' + esc(Q[tts.n - 1]);
+    pPlay.innerHTML = tts.paused ? ICON_PLAY : ICON_PAUSE;
+    pPlay.setAttribute('aria-label', tts.paused ? 'Продолжить' : 'Пауза');
+    pProg.style.width = (tts.chunks.length ? (tts.idx / tts.chunks.length * 100) : 0) + '%';
+  }
+  function speakCurrent() {
+    if (!synth) return;
+    var my = ++tts.token;
+    var c = tts.chunks[tts.idx];
+    if (!c) { finishQuestion(); return; }
+    var u = new SpeechSynthesisUtterance(c.text);
+    u.lang = 'ru-RU';
+    if (tts.voice) u.voice = tts.voice;
+    u.rate = tts.rate;
+    u.onend = function () {
+      if (my !== tts.token || tts.paused) return;
+      tts.idx++;
+      renderPlayer(); markParagraph();
+      speakCurrent();
+    };
+    u.onerror = function (e) {
+      if (my !== tts.token || tts.paused) return;
+      if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+      tts.idx++; speakCurrent();
+    };
+    markParagraph(); renderPlayer();
+    synth.speak(u);
+  }
+  function restartChunk() { tts.token++; synth.cancel(); setTimeout(speakCurrent, 60); }
+  function finishQuestion() {
+    var next = tts.n + 1;
+    if (next <= TOTAL && answers[next]) { ttsPlay(next, true); } else { ttsStop(); }
+  }
+  function ttsPlay(n, auto) {
+    if (!synth) { alert('Этот браузер не поддерживает озвучку. Попробуй Chrome, Edge или Safari.'); return; }
+    if (!tts.voices.length) loadVoices();
+    tts.token++; synth.cancel();
+    tts.n = n; tts.chunks = buildChunks(n); tts.idx = 0; tts.paused = false;
+    setOpen(cards[n], true);
+    if (auto && !cards[n].classList.contains('hidden')) cards[n].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(speakCurrent, 80);
+  }
+  function ttsPause() { tts.paused = true; tts.token++; synth.cancel(); renderPlayer(); }
+  function ttsResume() { tts.paused = false; speakCurrent(); }
+  function ttsStop() {
+    tts.token++; if (synth) synth.cancel();
+    tts.n = 0; tts.chunks = []; tts.idx = 0; tts.paused = false;
+    markParagraph(); renderPlayer();
+  }
+  pPlay.innerHTML = ICON_PAUSE;
+  pPlay.addEventListener('click', function () { if (tts.paused) ttsResume(); else ttsPause(); });
+  document.getElementById('pStop').addEventListener('click', ttsStop);
+  document.getElementById('pNext').addEventListener('click', function () { if (tts.n < TOTAL) ttsPlay(tts.n + 1, true); });
+  document.getElementById('pPrev').addEventListener('click', function () {
+    if (tts.idx > 2 || tts.n <= 1) ttsPlay(tts.n, true); else ttsPlay(tts.n - 1, true);
+  });
+  document.getElementById('pInfo').addEventListener('click', function () {
+    if (tts.n) cards[tts.n].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  window.addEventListener('beforeunload', function () { if (synth) synth.cancel(); });
+  /* Chrome на компьютере иногда «засыпает» на длинном чтении — мягко будим */
+  setInterval(function () { if (synth && tts.n && !tts.paused && synth.paused) synth.resume(); }, 4000);
 
   /* ---------- Переход по ссылке вида #q15 ---------- */
   function fromHash() {
