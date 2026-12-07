@@ -387,11 +387,13 @@ footer { border-top: 1px solid var(--card-border); max-width: 1240px; margin: 0 
 }
 [data-theme="dark"] .player { background: #18232d; }
 .player[hidden] { display: none; }
-.player-info { flex: 1; min-width: 0; cursor: pointer; }
+.player-info { flex: 1; min-width: 0; }
+.player-title { cursor: pointer; }
+.player-bar { padding: 6px 0 2px; cursor: pointer; }
 .player-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .player-title b { color: #d4b46a; margin-right: 6px; }
-.player-prog { height: 3px; background: rgba(255, 255, 255, .15); border-radius: 2px; margin-top: 7px; overflow: hidden; }
-.player-prog div { height: 100%; width: 0; background: var(--gold); transition: width .3s; }
+.player-prog { height: 4px; background: rgba(255, 255, 255, .15); border-radius: 2px; overflow: hidden; }
+.player-prog div { height: 100%; width: 0; background: var(--gold); transition: width .25s linear; }
 .p-btn {
   flex: none; width: 38px; height: 38px; border-radius: 10px; border: 0;
   background: transparent; color: #f1ebdd; display: grid; place-items: center;
@@ -493,9 +495,9 @@ body.has-player footer { padding-bottom: 110px; }
   <button class="p-btn" id="pPrev" aria-label="Предыдущий вопрос" title="Предыдущий вопрос"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5.5v13a1 1 0 0 1-1.5.86L9 13.5v-3l9.5-5.86A1 1 0 0 1 20 5.5z"/></svg></button>
   <button class="p-btn main" id="pPlay" aria-label="Пауза" title="Пауза / продолжить"></button>
   <button class="p-btn" id="pNext" aria-label="Следующий вопрос" title="Следующий вопрос"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5.5v13a1 1 0 0 0 1.5.86L15 13.5v-3L5.5 4.64A1 1 0 0 0 4 5.5z"/></svg></button>
-  <div class="player-info" id="pInfo" title="Перейти к вопросу">
-    <div class="player-title" id="pTitle"></div>
-    <div class="player-prog"><div id="pProg"></div></div>
+  <div class="player-info">
+    <div class="player-title" id="pTitle" title="Перейти к вопросу"></div>
+    <div class="player-bar" id="pBar" title="Перемотка"><div class="player-prog"><div id="pProg"></div></div></div>
   </div>
   <select id="pRate" aria-label="Скорость чтения" title="Скорость">
     <option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option>
@@ -505,6 +507,8 @@ body.has-player footer { padding-bottom: 110px; }
 </div>
 
 <button class="to-top" id="toTop" aria-label="Наверх"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+
+<script id="audioTimings" type="application/json">{"1":{"d":184.52,"p":[6.45,35.34,73.98,119.76,170.0]},"10":{"d":146.3,"p":[3.52,25.66,68.5,102.03,131.67]},"11":{"d":165.19,"p":[4.2,37.72,68.96,114.99,148.08]},"12":{"d":179.66,"p":[7.95,36.46,87.56,132.35,159.97]},"13":{"d":187.54,"p":[7.53,53.57,100.26,127.64,165.72]},"2":{"d":192.09,"p":[5.98,31.35,100.21,119.56,176.29]},"3":{"d":171.25,"p":[5.76,55.59,77.18,117.0,158.24]},"4":{"d":173.7,"p":[9.22,41.21,85.65,123.34,158.57]},"5":{"d":137.47,"p":[6.44,31.81,56.77,81.11,123.2]},"6":{"d":154.85,"p":[6.1,44.74,63.49,97.75,135.97]},"7":{"d":134.77,"p":[4.16,38.6,67.73,97.02,122.19]},"8":{"d":158.15,"p":[4.49,35.47,61.73,109.74,139.86]},"9":{"d":171.34,"p":[5.84,40.19,81.44,117.71,152.07]}}</script>
 
 <!-- =====================================================================
      ОТВЕТЫ
@@ -1214,7 +1218,7 @@ body.has-player footer { padding-bottom: 110px; }
 
 <template data-q="89">
 <p>Государственная программа «Культурное наследие» («Мәдени мұра») была предложена Президентом Нурсултаном Назарбаевым в Послании 2003 года и утверждена в начале 2004 года. Её цель — сохранить, изучить и вернуть народу историко-культурное наследие Казахстана: памятники архитектуры и археологии, древние рукописи и документы, произведения устного народного творчества, а также сделать доступными для казахстанцев лучшие достижения мировой науки и литературы. Программа реализовывалась в несколько этапов: 2004–2006, 2007–2009 и 2009–2011 годы.</p>
-<p>Первое направление программы — восстановление и изучение памятников. Были отреставрированы десятки важнейших объектов: мавзолей Ходжи Ахмета Яссави в Туркестане, мавзолеи Айша-биби и Бабаджи-хатун под Таразом, памятники Отрара, Сарайчика, Таразa и других древних городов, архитектурные памятники Мангышлака. Проводились масштабные археологические раскопки: на Алтае (курганы Берель), в Восточном Казахстане (курганы Шиликты, где в 2003 году был найден новый «золотой человек»), в Центральном Казахстане, в древних городах юга. Создавались музеи под открытым небом.</p>
+<p>Первое направление программы — восстановление и изучение памятников. Были отреставрированы десятки важнейших объектов: мавзолей Ходжи Ахмета Яссави в Туркестане, мавзолеи Айша-биби и Бабаджи-хатун под Таразом, памятники Отрара, Сарайчика, Тараза и других древних городов, архитектурные памятники Мангышлака. Проводились масштабные археологические раскопки: на Алтае (курганы Берель), в Восточном Казахстане (курганы Шиликты, где в 2003 году был найден новый «золотой человек»), в Центральном Казахстане, в древних городах юга. Создавались музеи под открытым небом.</p>
 <p>Второе направление — поиск и возвращение исторических документов. Казахстанские учёные работали в архивах и библиотеках России, Китая, Турции, Монголии, Египта, Ирана, европейских стран и привезли тысячи копий редких рукописей, летописей, карт и документов по истории казахского народа, о которых раньше не знали или которые были недоступны. Третье направление — издательское. Была издана многотомная серия «Бабалар сөзі» («Слово предков») — собрание казахского фольклора: эпосов, сказок, песен, айтысов (более ста томов). Были выпущены серии переводов на казахский язык лучших мировых трудов по философии, истории, культурологии, литературе, праву, экономике, учебники нового поколения.</p>
 <p>Значение программы «Культурное наследие» очень велико. Впервые в независимом Казахстане на государственном уровне была проведена такая масштабная работа по изучению и сохранению истории и культуры. Многие памятники были спасены от разрушения, учёные получили новые источники, а народ — доступ к своему наследию и к мировым знаниям. Продолжением этой работы стали программы «Народ в потоке истории» (2013) и «Рухани жаңғыру» (2017), а также проект «Сакральная география Казахстана».</p>
 <p class="main-point"><strong>Главное: программа «Культурное наследие» («Мәдени мұра») предложена в 2003 г., действовала с 2004 по 2011 г.; в её рамках реставрировали мавзолей Яссави и другие памятники, вели раскопки (Берель, Шиликты), собрали документы из зарубежных архивов, издали серию «Бабалар сөзі» и переводы мировой классики на казахский язык.</strong></p>
@@ -1686,12 +1690,18 @@ body.has-player footer { padding-bottom: 110px; }
   toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
 
-  /* ---------- Озвучка (голоса браузера) ---------- */
+  /* ---------- Озвучка: записанный голос (MP3) + голоса браузера как запасной вариант ---------- */
   var ICON_PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
   var ICON_PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-  var synth = window.speechSynthesis;
-  var tts = { n: 0, chunks: [], idx: 0, paused: false, token: 0, voice: null, voices: [],
-              rate: parseFloat(store.get('hkz-rate')) || 1 };
+  var MP3_ID = 'mp3';
+  var TIMINGS = {};
+  try { TIMINGS = JSON.parse(document.getElementById('audioTimings').textContent || '{}'); } catch (e) { TIMINGS = {}; }
+  var hasMp3 = Object.keys(TIMINGS).length > 0;
+  var synth = window.speechSynthesis || null;
+  var au = new Audio();
+  au.preload = 'auto';
+  var tts = { n: 0, mode: 'mp3', chunks: [], idx: 0, paused: false, token: 0, voice: null, voices: [],
+              rate: parseFloat(store.get('hkz-rate')) || 1, choice: store.get('hkz-voice') || MP3_ID, mp3Broken: false };
   var player = document.getElementById('player');
   var pPlay = document.getElementById('pPlay');
   var pTitle = document.getElementById('pTitle');
@@ -1700,7 +1710,7 @@ body.has-player footer { padding-bottom: 110px; }
   var voiceSelect = document.getElementById('voiceSelect');
   var voiceNote = document.getElementById('voiceNote');
   pRate.value = String(tts.rate);
-  if (!pRate.value) pRate.value = '1';
+  if (!pRate.value) { pRate.value = '1'; tts.rate = 1; }
 
   var FEMALE = /milena|милена|svetlana|светлана|irina|ирина|ekaterina|екатерина|katya|катя|dariya|daria|дарья|alyona|alena|алёна|алена|anna|анна|elena|елена|tatyana|татьяна|olga|ольга|polina|полина|oksana|оксана|female|женск|google русский|google russian/i;
   var MALE = /pavel|павел|dmitr|дмитр|yuri|юрий|maxim|максим|aleksandr|alexander|александр|filipp|филипп|nikolai|николай|artem|артём|artyom|male|мужск/i;
@@ -1709,60 +1719,64 @@ body.has-player footer { padding-bottom: 110px; }
     if (FEMALE.test(name)) sc += 10;
     if (MALE.test(name) && !/female/i.test(name)) sc -= 20;
     if (/natural|neural|online|premium|enhanced|улучш/i.test(name)) sc += 3;
-    if (/^ru[-_]RU/i.test(v.lang)) sc += 1;
     return sc;
   }
   function loadVoices() {
-    if (!synth) return;
-    var all = synth.getVoices() || [];
+    var all = synth ? (synth.getVoices() || []) : [];
     var ru = all.filter(function (v) { return /^ru/i.test(v.lang); });
     ru.sort(function (a, b) { return voiceScore(b) - voiceScore(a); });
     tts.voices = ru;
     voiceSelect.innerHTML = '';
-    if (!ru.length) {
-      voiceSelect.innerHTML = '<option>Русский голос не найден</option>';
-      voiceNote.textContent = all.length ? 'В этом браузере нет русского голоса. Попробуй Chrome, Edge или Safari.' : 'Голоса ещё загружаются…';
-      tts.voice = null;
-      return;
+    if (hasMp3) {
+      var o0 = document.createElement('option');
+      o0.value = MP3_ID; o0.textContent = 'Ксения — записанный голос';
+      voiceSelect.appendChild(o0);
     }
-    var saved = store.get('hkz-voice');
-    ru.forEach(function (v, i) {
+    ru.forEach(function (v) {
       var o = document.createElement('option');
       o.value = v.voiceURI || v.name;
-      o.textContent = v.name.replace(/Microsoft |Google |\(.*?\)/g, '').trim() + (voiceScore(v) >= 10 ? ' · женский' : '');
+      o.textContent = 'Браузер: ' + v.name.replace(/Microsoft |Google |\(.*?\)/g, '').trim() + (voiceScore(v) >= 10 ? ' · женский' : '');
       voiceSelect.appendChild(o);
     });
-    var pick = ru.filter(function (v) { return (v.voiceURI || v.name) === saved; })[0] || ru[0];
-    tts.voice = pick;
-    voiceSelect.value = pick.voiceURI || pick.name;
-    voiceNote.textContent = voiceScore(pick) >= 10 ? 'Выбран женский голос. Нажми «Слушать» в любом ответе.'
-      : 'Женский голос в этом браузере не найден — выбран доступный. Можно сменить в списке.';
+    if (!voiceSelect.options.length) {
+      voiceSelect.innerHTML = '<option>Голос недоступен</option>';
+      voiceNote.textContent = 'Нет записанного голоса и русского голоса браузера.';
+      return;
+    }
+    var pick = tts.voices.filter(function (v) { return (v.voiceURI || v.name) === tts.choice; })[0];
+    tts.voice = pick || ru[0] || null;
+    if (pick) voiceSelect.value = tts.choice;
+    else if (hasMp3 && !tts.mp3Broken) voiceSelect.value = MP3_ID;
+    else if (ru[0]) voiceSelect.value = ru[0].voiceURI || ru[0].name;
+    updateNote();
   }
-  if (synth) {
-    loadVoices();
-    if ('onvoiceschanged' in synth) synth.addEventListener('voiceschanged', loadVoices);
-    setTimeout(loadVoices, 700);
-    setTimeout(loadVoices, 2500);
-  } else {
-    voiceSelect.innerHTML = '<option>Недоступно</option>';
-    voiceNote.textContent = 'Этот браузер не умеет озвучивать текст. Попробуй Chrome, Edge или Safari.';
+  function useMp3() { return hasMp3 && !tts.mp3Broken && voiceSelect.value === MP3_ID; }
+  function updateNote() {
+    if (useMp3()) voiceNote.textContent = 'Нейросетевой женский голос. Нажми «Слушать» в любом ответе.';
+    else if (tts.mp3Broken) voiceNote.textContent = 'Записи не найдены рядом с сайтом (папка audio) — читает голос браузера.';
+    else voiceNote.textContent = 'Читает голос браузера. Звучание зависит от устройства.';
   }
+  loadVoices();
+  if (synth && 'onvoiceschanged' in synth) synth.addEventListener('voiceschanged', loadVoices);
+  setTimeout(loadVoices, 800);
   voiceSelect.addEventListener('change', function () {
-    var v = tts.voices.filter(function (x) { return (x.voiceURI || x.name) === voiceSelect.value; })[0];
-    if (v) { tts.voice = v; store.set('hkz-voice', voiceSelect.value); if (tts.n && !tts.paused) restartChunk(); }
+    tts.choice = voiceSelect.value; store.set('hkz-voice', tts.choice);
+    var v = tts.voices.filter(function (x) { return (x.voiceURI || x.name) === tts.choice; })[0];
+    if (v) tts.voice = v;
+    updateNote();
+    if (tts.n) { var n = tts.n; ttsPlay(n); }
   });
   pRate.addEventListener('change', function () {
     tts.rate = parseFloat(pRate.value) || 1; store.set('hkz-rate', String(tts.rate));
-    if (tts.n && !tts.paused) restartChunk();
+    au.playbackRate = tts.rate;
+    if (tts.n && tts.mode === 'speech' && !tts.paused) restartChunk();
   });
 
+  /* --- подготовка текста для голоса браузера --- */
   var ROMAN_MAP = { I: 1, V: 5, X: 10, L: 50 };
   function romanToInt(r) {
     var sum = 0;
-    for (var i = 0; i < r.length; i++) {
-      var a = ROMAN_MAP[r[i]], b = ROMAN_MAP[r[i + 1]] || 0;
-      sum += a < b ? -a : a;
-    }
+    for (var i = 0; i < r.length; i++) { var a = ROMAN_MAP[r[i]], b = ROMAN_MAP[r[i + 1]] || 0; sum += a < b ? -a : a; }
     return sum;
   }
   function speakable(t) {
@@ -1776,31 +1790,22 @@ body.has-player footer { padding-bottom: 110px; }
       })
       .replace(/(^|\s)(I{1,3}|IV|V) (?=[А-ЯЁ][а-яё]*(?:ский|ская|ское|ий|ая|ое)(?=[\s,.]|$))/g, function (m, sp, r) { return sp + ORD[r] + ' '; })
       .replace(/\b([IVXL]{1,6})\b/g, function (m) { return /^(?=[IVXL])L?X{0,3}(IX|IV|V?I{0,3})$/.test(m) ? String(romanToInt(m)) : m; })
-      .replace(/до н\.\s?э\./g, 'до нашей эры')
-      .replace(/н\.\s?э\./g, 'нашей эры')
-      .replace(/(\d)\s?гг\./g, '$1 годы').replace(/\bгг\./g, 'годы')
-      .replace(/(\d)\s?вв\./g, '$1 века').replace(/\bвв\./g, 'века')
+      .replace(/до н\.\s?э\./g, 'до нашей эры').replace(/н\.\s?э\./g, 'нашей эры')
+      .replace(/(\d)\s?гг\./g, '$1 годы').replace(/(\d)\s?вв\./g, '$1 века')
       .replace(/(\d)\s?в\.(\s|$|,|\))/g, function (m, d, after) { return d + ' век' + (after === '' ? '.' : after); })
       .replace(/(\d)\s?г\.(\s|$|,|\))/g, function (m, d, after) { return d + ' год' + (after === '' ? '.' : after); })
-      .replace(/(\d)\s?млн(?=[\s,.;:)]|$)/g, '$1 миллионов').replace(/(\d)\s?млрд(?=[\s,.;:)]|$)/g, '$1 миллиардов')
-      .replace(/(\d)\s?тыс\./g, '$1 тысяч').replace(/(\d)\s?км(?=[\s,.;:)]|$)/g, '$1 километров').replace(/(\d)\s?га(?=[\s,.;:)]|$)/g, '$1 гектаров')
-      .replace(/обл\./g, 'область')
-      .replace(/(\d)–(\d)/g, '$1 — $2')
-      .replace(/[«»"]/g, '')
-      .replace(/\s+/g, ' ').trim();
+      .replace(/(\d)\s?млн(?=[\s,.;:)]|$)/g, '$1 миллионов').replace(/(\d)\s?тыс\./g, '$1 тысяч')
+      .replace(/(\d)\s?км(?=[\s,.;:)]|$)/g, '$1 километров')
+      .replace(/(\d)–(\d)/g, '$1 — $2').replace(/[«»"]/g, '').replace(/\s+/g, ' ').trim();
   }
   function splitSentences(text) {
     var parts = text.match(/[^.!?…]+(?:[.!?…]+|$)/g) || [text];
     var out = [];
     parts.forEach(function (s) {
       s = s.trim();
-      if (!s) return;
       while (s.length > 220) {
-        var cut = s.lastIndexOf(', ', 200);
-        if (cut < 60) cut = s.lastIndexOf(' ', 200);
-        if (cut < 60) cut = 200;
-        out.push(s.slice(0, cut + 1).trim());
-        s = s.slice(cut + 1).trim();
+        var cut = s.lastIndexOf(', ', 200); if (cut < 60) cut = s.lastIndexOf(' ', 200); if (cut < 60) cut = 200;
+        out.push(s.slice(0, cut + 1).trim()); s = s.slice(cut + 1).trim();
       }
       if (s) out.push(s);
     });
@@ -1808,18 +1813,25 @@ body.has-player footer { padding-bottom: 110px; }
   }
   function buildChunks(n) {
     var chunks = [{ p: -1, text: 'Вопрос ' + n + '. ' + speakable(Q[n - 1]) }];
-    var ps = cards[n].querySelectorAll('.answer p');
-    ps.forEach(function (p, i) {
+    cards[n].querySelectorAll('.answer p').forEach(function (p, i) {
       splitSentences(speakable(p.textContent)).forEach(function (t) { chunks.push({ p: i, text: t }); });
     });
     return chunks;
   }
-  function markParagraph() {
+
+  /* --- общее: подсветка абзаца и плеер --- */
+  var currentPara = -2;
+  function markParagraph(idx) {
+    if (idx === currentPara) return;
+    currentPara = idx;
     document.querySelectorAll('.answer p.reading').forEach(function (p) { p.classList.remove('reading'); });
-    var c = tts.chunks[tts.idx];
-    if (!c || c.p < 0 || !tts.n) return;
-    var p = cards[tts.n].querySelectorAll('.answer p')[c.p];
+    if (!tts.n || idx < 0) return;
+    var p = cards[tts.n].querySelectorAll('.answer p')[idx];
     if (p) p.classList.add('reading');
+  }
+  function progress() {
+    if (tts.mode === 'mp3') return au.duration ? au.currentTime / au.duration : 0;
+    return tts.chunks.length ? tts.idx / tts.chunks.length : 0;
   }
   function renderPlayer() {
     var on = !!tts.n;
@@ -1829,15 +1841,48 @@ body.has-player footer { padding-bottom: 110px; }
       var c = cards[k], playing = on && +k === tts.n;
       c.classList.toggle('is-playing', playing && !tts.paused);
       var b = c.querySelector('.listen-btn');
-      b.innerHTML = (playing && !tts.paused ? ICON_PAUSE : ICON_PLAY) +
+      var html = (playing && !tts.paused ? ICON_PAUSE : ICON_PLAY) +
         '<span>' + (playing ? (tts.paused ? 'Продолжить' : 'Пауза') : 'Слушать') + '</span>';
+      if (b.innerHTML !== html) b.innerHTML = html;
     });
     if (!on) return;
     pTitle.innerHTML = '<b>' + tts.n + '</b>' + esc(Q[tts.n - 1]);
     pPlay.innerHTML = tts.paused ? ICON_PLAY : ICON_PAUSE;
     pPlay.setAttribute('aria-label', tts.paused ? 'Продолжить' : 'Пауза');
-    pProg.style.width = (tts.chunks.length ? (tts.idx / tts.chunks.length * 100) : 0) + '%';
+    pProg.style.width = (progress() * 100) + '%';
   }
+
+  /* --- режим MP3 --- */
+  function mp3Src(n) { return 'audio/q' + (n < 10 ? '0' : '') + n + '.mp3'; }
+  function paraAt(n, t) {
+    var tm = TIMINGS[n]; if (!tm) return -1;
+    var idx = -1;
+    for (var i = 0; i < tm.p.length; i++) if (t >= tm.p[i]) idx = i;
+    return idx;
+  }
+  au.addEventListener('timeupdate', function () {
+    if (tts.mode !== 'mp3' || !tts.n) return;
+    pProg.style.width = (progress() * 100) + '%';
+    markParagraph(paraAt(tts.n, au.currentTime));
+  });
+  au.addEventListener('ended', function () { if (tts.mode === 'mp3' && tts.n) finishQuestion(); });
+  au.addEventListener('error', function () {
+    if (tts.mode !== 'mp3' || !tts.n || !au.getAttribute('src')) return;
+    tts.mp3Broken = true; loadVoices();
+    var n = tts.n; ttsPlay(n);
+  });
+  function setMediaSession(n) {
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: 'Вопрос ' + n + '. ' + Q[n - 1], artist: 'История Казахстана', album: 'Ответы на экзамен' });
+      navigator.mediaSession.setActionHandler('play', function () { ttsResume(); });
+      navigator.mediaSession.setActionHandler('pause', function () { ttsPause(); });
+      navigator.mediaSession.setActionHandler('nexttrack', function () { if (tts.n < TOTAL) ttsPlay(tts.n + 1, true); });
+      navigator.mediaSession.setActionHandler('previoustrack', function () { if (tts.n > 1) ttsPlay(tts.n - 1, true); });
+    } catch (e) {}
+  }
+
+  /* --- режим голоса браузера --- */
   function speakCurrent() {
     if (!synth) return;
     var my = ++tts.token;
@@ -1849,52 +1894,86 @@ body.has-player footer { padding-bottom: 110px; }
     u.rate = tts.rate;
     u.onend = function () {
       if (my !== tts.token || tts.paused) return;
-      tts.idx++;
-      renderPlayer(); markParagraph();
-      speakCurrent();
+      tts.idx++; renderPlayer(); speakCurrent();
     };
     u.onerror = function (e) {
       if (my !== tts.token || tts.paused) return;
       if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
       tts.idx++; speakCurrent();
     };
-    markParagraph(); renderPlayer();
+    markParagraph(c.p); renderPlayer();
     synth.speak(u);
   }
   function restartChunk() { tts.token++; synth.cancel(); setTimeout(speakCurrent, 60); }
+
+  /* --- управление --- */
   function finishQuestion() {
     var next = tts.n + 1;
-    if (next <= TOTAL && answers[next]) { ttsPlay(next, true); } else { ttsStop(); }
+    if (next <= TOTAL) ttsPlay(next, true); else ttsStop();
+  }
+  function haltAll() {
+    tts.token++;
+    if (synth) synth.cancel();
+    au.pause();
   }
   function ttsPlay(n, auto) {
-    if (!synth) { alert('Этот браузер не поддерживает озвучку. Попробуй Chrome, Edge или Safari.'); return; }
-    if (!tts.voices.length) loadVoices();
-    tts.token++; synth.cancel();
-    tts.n = n; tts.chunks = buildChunks(n); tts.idx = 0; tts.paused = false;
+    haltAll();
+    tts.n = n; tts.paused = false; currentPara = -2;
+    tts.mode = (useMp3() && TIMINGS[n]) ? 'mp3' : 'speech';
+    if (tts.mode === 'speech' && !synth) {
+      tts.n = 0; renderPlayer();
+      alert('Этот браузер не поддерживает озвучку. Попробуй Chrome, Edge или Safari.');
+      return;
+    }
     setOpen(cards[n], true);
     if (auto && !cards[n].classList.contains('hidden')) cards[n].scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(speakCurrent, 80);
+    setMediaSession(n);
+    if (tts.mode === 'mp3') {
+      au.src = mp3Src(n);
+      au.playbackRate = tts.rate;
+      var pr = au.play();
+      if (pr && pr.catch) pr.catch(function (err) { if (err && err.name === 'NotAllowedError') { tts.paused = true; renderPlayer(); } });
+      renderPlayer();
+    } else {
+      tts.chunks = buildChunks(n); tts.idx = 0;
+      setTimeout(speakCurrent, 80);
+    }
   }
-  function ttsPause() { tts.paused = true; tts.token++; synth.cancel(); renderPlayer(); }
-  function ttsResume() { tts.paused = false; speakCurrent(); }
+  function ttsPause() {
+    if (!tts.n) return;
+    tts.paused = true;
+    if (tts.mode === 'mp3') au.pause(); else { tts.token++; synth.cancel(); }
+    renderPlayer();
+  }
+  function ttsResume() {
+    if (!tts.n) return;
+    tts.paused = false;
+    if (tts.mode === 'mp3') { au.playbackRate = tts.rate; au.play(); renderPlayer(); } else speakCurrent();
+  }
   function ttsStop() {
-    tts.token++; if (synth) synth.cancel();
+    haltAll();
+    au.removeAttribute('src'); au.load();
     tts.n = 0; tts.chunks = []; tts.idx = 0; tts.paused = false;
-    markParagraph(); renderPlayer();
+    markParagraph(-1); renderPlayer();
   }
   pPlay.innerHTML = ICON_PAUSE;
   pPlay.addEventListener('click', function () { if (tts.paused) ttsResume(); else ttsPause(); });
   document.getElementById('pStop').addEventListener('click', ttsStop);
   document.getElementById('pNext').addEventListener('click', function () { if (tts.n < TOTAL) ttsPlay(tts.n + 1, true); });
   document.getElementById('pPrev').addEventListener('click', function () {
-    if (tts.idx > 2 || tts.n <= 1) ttsPlay(tts.n, true); else ttsPlay(tts.n - 1, true);
+    var early = tts.mode === 'mp3' ? au.currentTime < 4 : tts.idx <= 2;
+    if (!early || tts.n <= 1) ttsPlay(tts.n, true); else ttsPlay(tts.n - 1, true);
   });
-  document.getElementById('pInfo').addEventListener('click', function () {
+  document.getElementById('pTitle').addEventListener('click', function () {
     if (tts.n) cards[tts.n].scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  document.getElementById('pBar').addEventListener('click', function (e) {
+    if (tts.mode !== 'mp3' || !au.duration) return;
+    var r = this.getBoundingClientRect();
+    au.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * au.duration;
+  });
   window.addEventListener('beforeunload', function () { if (synth) synth.cancel(); });
-  /* Chrome на компьютере иногда «засыпает» на длинном чтении — мягко будим */
-  setInterval(function () { if (synth && tts.n && !tts.paused && synth.paused) synth.resume(); }, 4000);
+  setInterval(function () { if (synth && tts.n && tts.mode === 'speech' && !tts.paused && synth.paused) synth.resume(); }, 4000);
 
   /* ---------- Переход по ссылке вида #q15 ---------- */
   function fromHash() {
