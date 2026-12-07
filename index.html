@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>История Казахстана — ответы на экзамен</title>
+<meta name="description" content="Шпаргалка к экзамену по истории Казахстана: 90 вопросов и подробные ответы простым языком.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap&subset=cyrillic" rel="stylesheet">
+<script>
+  /* Тема выставляется сразу, чтобы страница не «мигала» */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('hkz-theme'); } catch (e) {}
+    if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+/* ============ ЦВЕТА И ПЕРЕМЕННЫЕ ============ */
+:root {
+  --bg: #f6efe1;            /* песок / пергамент */
+  --bg-2: #efe5d0;
+  --card: #fffbf3;
+  --card-border: #e6d9bd;
+  --text: #2b2620;
+  --muted: #7a6d5b;
+  --primary: #0b6e8a;       /* бирюзово-синий, как флаг */
+  --primary-dark: #0a4d63;
+  --gold: #c9a23f;
+  --gold-soft: #f3e4b8;
+  --learned: #2f8a5b;
+  --shadow: 0 1px 2px rgba(80, 60, 20, .06), 0 6px 18px rgba(80, 60, 20, .07);
+  --radius: 16px;
+  --header-h: 112px;
+  --serif: "PT Serif", Georgia, "Times New Roman", serif;
+  --sans: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23c9a23f' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M24 22V13c0-5-4-8-8-8s-6 3-6 6 2 5 4.5 5 3.5-2 3.5-3.5'/%3E%3Cpath d='M24 13c0-5 4-8 8-8s6 3 6 6-2 5-4.5 5-3.5-2-3.5-3.5'/%3E%3Cpath d='M0 22.5h48' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+}
+[data-theme="dark"] {
+  --bg: #15191e;
+  --bg-2: #1b2027;
+  --card: #1e242c;
+  --card-border: #2e3742;
+  --text: #e9e2d3;
+  --muted: #a39a8a;
+  --primary: #3fb6d3;
+  --primary-dark: #8bd6e8;
+  --gold: #d9b65a;
+  --gold-soft: #3a3322;
+  --learned: #5cc48c;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 22px rgba(0, 0, 0, .25);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 20% 0%, rgba(201, 162, 63, .08), transparent 40%),
+                    radial-gradient(circle at 100% 30%, rgba(11, 110, 138, .06), transparent 35%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.7;
+  transition: background-color .3s, color .3s;
+}
+h1, h2, h3, button, input, .sans { font-family: var(--sans); }
+a { color: var(--primary); }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+/* ============ ШАПКА ============ */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: linear-gradient(135deg, #0a5d78 0%, #0b6e8a 55%, #0f8aa6 100%);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .15);
+}
+[data-theme="dark"] .site-header { background: linear-gradient(135deg, #0a2f3d 0%, #0b4153 60%, #0d5266 100%); }
+.header-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 12px 20px 10px;
+  display: flex; align-items: center; gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 0 1 auto; }
+.brand-sun {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle, #f6d365 0 38%, transparent 40%),
+              repeating-conic-gradient(#f6d365 0 6deg, transparent 6deg 15deg);
+  filter: drop-shadow(0 0 6px rgba(246, 211, 101, .5));
+}
+.brand h1 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; letter-spacing: .2px; }
+.brand h1 small { display: block; font-weight: 500; font-size: 13px; opacity: .85; letter-spacing: .3px; }
+.search-wrap { flex: 1 1 360px; max-width: 520px; margin-left: auto; position: relative; }
+.search-wrap input {
+  width: 100%; height: 44px; border: 0; border-radius: 22px;
+  padding: 0 44px 0 44px; font-size: 15px; font-weight: 500;
+  background: rgba(255, 255, 255, .95); color: #222;
+  box-shadow: inset 0 0 0 2px transparent; transition: box-shadow .2s;
+}
+[data-theme="dark"] .search-wrap input { background: rgba(255, 255, 255, .12); color: #fff; }
+[data-theme="dark"] .search-wrap input::placeholder { color: rgba(255, 255, 255, .6); }
+.search-wrap input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--gold); }
+.search-wrap .s-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); opacity: .55; color: #333; pointer-events: none; }
+[data-theme="dark"] .search-wrap .s-icon { color: #fff; }
+.search-clear {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent;
+  font-size: 18px; color: #666; display: none;
+}
+[data-theme="dark"] .search-clear { color: #ddd; }
+.search-wrap.has-text .search-clear { display: block; }
+.icon-btn {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .08);
+  color: #fff; font-size: 20px; display: grid; place-items: center;
+  transition: background .2s, transform .2s;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, .2); }
+.menu-btn { display: none; }
+
+.progress-row {
+  max-width: 1280px; margin: 0 auto; padding: 0 20px 10px;
+  display: flex; align-items: center; gap: 12px; font-family: var(--sans); font-size: 13px; font-weight: 600;
+}
+.progress-track { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+.progress-fill {
+  height: 100%; width: 0; border-radius: 4px;
+  background: linear-gradient(90deg, #f6d365, #e3b23c);
+  transition: width .5s cubic-bezier(.2, .8, .2, 1);
+}
+.progress-text { white-space: nowrap; opacity: .95; }
+.ornament-band { height: 14px; background: var(--ornament) repeat-x center / 36px 18px; opacity: .9; }
+.site-header .ornament-band { background-color: rgba(0, 0, 0, .12); }
+
+/* ============ РАСКЛАДКА ============ */
+.layout {
+  max-width: 1280px; margin: 0 auto; padding: 28px 20px 80px;
+  display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 40px;
+}
+
+/* ---------- Оглавление ---------- */
+.sidebar {
+  position: sticky; top: calc(var(--header-h) + 16px);
+  max-height: calc(100vh - var(--header-h) - 32px);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding-right: 6px;
+  scrollbar-width: thin; scrollbar-color: var(--card-border) transparent;
+}
+.sidebar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.sidebar-title { font-family: var(--sans); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+.sidebar-close { display: none; border: 0; background: none; font-size: 26px; color: var(--muted); }
+.toc-tools { display: flex; gap: 6px; margin-bottom: 14px; }
+.chip-btn {
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  padding: 7px 11px; border-radius: 20px; border: 1px solid var(--card-border);
+  background: var(--card); color: var(--text); transition: border-color .2s, background .2s;
+}
+.chip-btn:hover { border-color: var(--primary); }
+.toc-epoch { margin-bottom: 6px; border-radius: 12px; padding: 8px 10px; transition: background .2s; }
+.toc-epoch.active { background: var(--bg-2); box-shadow: inset 3px 0 0 var(--ep); }
+.toc-link {
+  display: flex; gap: 8px; align-items: flex-start; text-decoration: none; color: var(--text);
+  font-family: var(--sans); font-weight: 600; font-size: 13.5px; line-height: 1.35;
+}
+.toc-link .e { flex: none; font-size: 17px; line-height: 1.1; }
+.toc-link small { display: block; color: var(--muted); font-weight: 500; font-size: 11.5px; margin-top: 2px; }
+.toc-nums { display: flex; flex-wrap: wrap; gap: 4px; margin: 7px 0 2px 25px; }
+.toc-nums a {
+  min-width: 29px; height: 26px; padding: 0 4px; border-radius: 13px;
+  display: grid; place-items: center; text-decoration: none;
+  font-family: var(--sans); font-size: 11.5px; font-weight: 700;
+  color: var(--ep); background: color-mix(in srgb, var(--ep) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ep) 30%, transparent);
+  transition: transform .15s, background .2s;
+}
+.toc-nums a:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--ep) 22%, transparent); }
+.toc-nums a.pending { opacity: .45; border-style: dashed; }
+[data-theme="dark"] .toc-nums a { color: color-mix(in srgb, var(--ep) 50%, #fff); background: color-mix(in srgb, var(--ep) 22%, transparent); }
+[data-theme="dark"] .toc-nums a.pending { opacity: .6; }
+.toc-nums a.learned { background: var(--learned); color: #fff; border-color: var(--learned); opacity: 1; }
+
+.overlay { display: none; }
+
+/* ---------- Основная колонка ---------- */
+main { min-width: 0; max-width: 800px; }
+.intro {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+  padding: 22px 26px; margin-bottom: 34px; box-shadow: var(--shadow);
+  font-size: 17px; color: var(--muted);
+}
+.intro b { color: var(--text); }
+.search-info { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--muted); margin: -14px 0 20px; display: none; }
+.search-info.show { display: block; }
+.empty-search {
+  display: none; text-align: center; padding: 50px 20px; color: var(--muted);
+  font-family: var(--sans); font-weight: 600;
+}
+.empty-search.show { display: block; }
+.empty-search .big { font-size: 46px; display: block; margin-bottom: 8px; }
+
+/* ============ ЭПОХИ ============ */
+.epoch { margin-bottom: 54px; scroll-margin-top: calc(var(--header-h) + 14px); }
+.epoch.hidden { display: none; }
+.epoch-divider { height: 20px; background: var(--ornament) repeat-x center / 40px 20px; margin-bottom: 18px; opacity: .75; }
+.cover {
+  position: relative; overflow: hidden;
+  border-radius: 22px; padding: 30px 30px 26px; margin-bottom: 22px; color: #fff;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(255, 255, 255, .22), transparent 30%),
+    linear-gradient(135deg, var(--ep) 0%, color-mix(in srgb, var(--ep) 70%, #000) 100%);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--ep) 35%, transparent);
+}
+.cover::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M24 22V13c0-5-4-8-8-8s-6 3-6 6 2 5 4.5 5 3.5-2 3.5-3.5'/%3E%3Cpath d='M24 13c0-5 4-8 8-8s6 3 6 6-2 5-4.5 5-3.5-2-3.5-3.5'/%3E%3C/g%3E%3C/svg%3E") repeat-x center / 36px 18px;
+}
+.cover-emoji {
+  position: absolute; right: 22px; top: 16px; font-size: 64px; line-height: 1;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .25));
+}
+.cover-kicker {
+  font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  opacity: .85;
+}
+.cover h2 { margin: 6px 90px 6px 0; font-size: 27px; line-height: 1.25; font-weight: 800; }
+.cover-years {
+  display: inline-block; font-family: var(--sans); font-weight: 700; font-size: 13px;
+  padding: 4px 12px; border-radius: 20px; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .3);
+  margin-bottom: 10px;
+}
+.cover p { margin: 0 0 8px; font-style: italic; font-size: 17.5px; opacity: .95; max-width: 600px; }
+.cover-meta { font-family: var(--sans); font-size: 12.5px; font-weight: 600; opacity: .85; padding-bottom: 8px; }
+
+/* ============ КАРТОЧКИ ============ */
+.card {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+  margin-bottom: 14px; box-shadow: var(--shadow);
+  scroll-margin-top: calc(var(--header-h) + 14px);
+  transition: border-color .25s, box-shadow .25s;
+  position: relative;
+}
+.card::before {
+  content: ""; position: absolute; left: -1px; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0;
+  background: var(--ep); opacity: .85; transition: background .25s;
+}
+.card.hidden { display: none; }
+.card.is-learned { border-color: color-mix(in srgb, var(--learned) 55%, var(--card-border)); }
+.card.is-learned::before { background: var(--learned); }
+.card-head {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 18px 18px 18px 20px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.num {
+  flex: none; width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--sans); font-weight: 800; font-size: 15px;
+  color: #fff; background: var(--ep);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ep) 16%, transparent);
+}
+.card.is-learned .num { background: var(--learned); box-shadow: 0 0 0 4px color-mix(in srgb, var(--learned) 18%, transparent); }
+.q {
+  flex: 1; margin: 0; padding-top: 8px;
+  font-family: var(--sans); font-size: 16.5px; font-weight: 700; line-height: 1.45; color: var(--text);
+}
+.q mark { background: var(--gold-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
+.head-side { flex: none; display: flex; align-items: center; gap: 6px; padding-top: 4px; }
+.learn-mini {
+  width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--card-border);
+  background: transparent; color: transparent; font-size: 16px; font-weight: 900;
+  display: grid; place-items: center; transition: all .2s;
+}
+.learn-mini:hover { border-color: var(--learned); color: var(--learned); }
+.card.is-learned .learn-mini { background: var(--learned); border-color: var(--learned); color: #fff; }
+.chev {
+  width: 30px; height: 30px; display: grid; place-items: center; color: var(--muted);
+  transition: transform .3s;
+}
+.card.open .chev { transform: rotate(180deg); }
+.card-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.card.open .card-body { grid-template-rows: 1fr; }
+.card-body > .inner { overflow: hidden; }
+.answer { max-width: 750px; padding: 0 26px 6px 76px; }
+.answer p { margin: 0 0 1em; hyphens: auto; -webkit-hyphens: auto; }
+.answer p:first-child { margin-top: 2px; }
+.answer .main-point {
+  background: linear-gradient(90deg, var(--gold-soft), transparent);
+  border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0;
+  padding: 12px 16px; margin-top: 1.3em;
+}
+.answer .pending-note { color: var(--muted); font-style: italic; }
+.card-foot { padding: 4px 26px 20px 76px; display: flex; gap: 10px; flex-wrap: wrap; }
+.learn-btn {
+  font-family: var(--sans); font-weight: 700; font-size: 14px;
+  padding: 10px 18px; border-radius: 24px; border: 2px solid var(--learned);
+  color: var(--learned); background: transparent; transition: all .2s;
+}
+.learn-btn:hover { background: color-mix(in srgb, var(--learned) 12%, transparent); }
+.card.is-learned .learn-btn { background: var(--learned); color: #fff; }
+.collapse-btn {
+  font-family: var(--sans); font-weight: 600; font-size: 14px;
+  padding: 10px 16px; border-radius: 24px; border: 1px solid var(--card-border);
+  color: var(--muted); background: transparent;
+}
+
+/* ============ КНОПКА НАВЕРХ ============ */
+.to-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 40;
+  width: 52px; height: 52px; border-radius: 50%; border: 0;
+  background: var(--primary); color: #fff; font-size: 22px; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+  opacity: 0; transform: translateY(20px) scale(.9); pointer-events: none; transition: all .3s;
+}
+[data-theme="dark"] .to-top { color: #0d1a1f; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+footer {
+  text-align: center; font-family: var(--sans); font-size: 13px; color: var(--muted);
+  padding: 10px 20px 40px;
+}
+footer .ornament-band { max-width: 400px; margin: 0 auto 14px; }
+
+/* ============ ТЕЛЕФОН И ПЛАНШЕТ ============ */
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; padding-top: 20px; }
+  main { max-width: 800px; margin: 0 auto; width: 100%; }
+  .menu-btn { display: grid; }
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+    width: min(340px, 88vw); max-height: none;
+    background: var(--bg); padding: 18px 16px 30px;
+    transform: translateX(-105%); transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+    box-shadow: 10px 0 40px rgba(0, 0, 0, .25);
+  }
+  .sidebar.open { transform: none; }
+  .sidebar-close { display: block; }
+  .overlay {
+    display: block; position: fixed; inset: 0; z-index: 90;
+    background: rgba(10, 20, 25, .45); opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .overlay.show { opacity: 1; pointer-events: auto; }
+}
+@media (max-width: 640px) {
+  body { font-size: 17.5px; }
+  .header-inner { flex-wrap: wrap; padding: 10px 14px 8px; gap: 10px; }
+  .brand { flex: 1 1 auto; }
+  .brand-sun { width: 34px; height: 34px; }
+  .brand h1 { font-size: 15.5px; }
+  .brand h1 small { font-size: 11.5px; }
+  .icon-btn { width: 40px; height: 40px; font-size: 18px; }
+  .search-wrap { order: 5; flex: 1 1 100%; max-width: none; }
+  .search-wrap input { height: 40px; }
+  .progress-row { padding: 0 14px 8px; font-size: 12px; }
+  .layout { padding: 16px 12px 70px; }
+  .intro { padding: 16px 18px; font-size: 16px; }
+  .cover { padding: 22px 20px 24px; border-radius: 18px; }
+  .cover h2 { font-size: 21px; margin-right: 60px; }
+  .cover-emoji { font-size: 44px; right: 14px; top: 14px; }
+  .cover p { font-size: 16px; }
+  .card-head { padding: 14px 12px 14px 14px; gap: 11px; }
+  .num { width: 36px; height: 36px; font-size: 13.5px; }
+  .q { font-size: 15.5px; padding-top: 5px; }
+  .learn-mini { width: 30px; height: 30px; font-size: 14px; }
+  .chev { width: 22px; }
+  .answer { padding: 0 16px 4px 18px; }
+  .card-foot { padding: 4px 16px 16px 18px; }
+  .to-top { right: 14px; bottom: 14px; width: 48px; height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+@media print {
+  .site-header, .sidebar, .to-top, .card-foot, .learn-mini, .chev, .intro, .overlay { display: none !important; }
+  .layout { display: block; }
+  .card-body { grid-template-rows: 1fr !important; }
+  .card { break-inside: avoid-page; box-shadow: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Открыть оглавление" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <div class="brand">
+      <div class="brand-sun" aria-hidden="true"></div>
+      <h1>История Казахстана<small>ответы на экзамен · 90 вопросов</small></h1>
+    </div>
+    <div class="search-wrap" id="searchWrap">
+      <span class="s-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </span>
+      <input type="search" id="search" placeholder="Номер или слова из вопроса…" autocomplete="off" aria-label="Поиск по вопросам">
+      <button class="search-clear" id="searchClear" aria-label="Очистить поиск">✕</button>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Переключить тему" title="Светлая / тёмная тема">🌙</button>
+  </div>
+  <div class="progress-row">
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" id="progressTrack">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <span class="progress-text" id="progressText">Выучено 0 из 90</span>
+  </div>
+  <div class="ornament-band" aria-hidden="true"></div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Оглавление">
+    <div class="sidebar-head">
+      <span class="sidebar-title">Оглавление</span>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Закрыть оглавление">✕</button>
+    </div>
+    <div class="toc-tools">
+      <button class="chip-btn" id="expandAll">Развернуть все</button>
+      <button class="chip-btn" id="collapseAll">Свернуть все</button>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+
+  <main id="main">
+    <div class="intro">
+      <b>Как пользоваться.</b> Нажми на вопрос, чтобы открыть ответ. Кружок ✓ справа — отметка «выучил», она сохраняется в браузере.
+      В поиске можно набрать номер вопроса (например, <b>40</b>) или слова из него (например, <b>Кенесары</b>).
+      В конце каждого ответа есть строка <b>«Главное»</b> — её стоит запомнить в первую очередь.
+    </div>
+    <div class="search-info" id="searchInfo"></div>
+    <div class="empty-search" id="emptySearch"><span class="big">🏜️</span>Ничего не нашлось. Попробуй другое слово или номер от 1 до 90.</div>
+    <div id="epochs"></div>
+  </main>
+</div>
+
+<footer>
+  <div class="ornament-band" aria-hidden="true"></div>
+  История Казахстана — ответы на экзамен. Удачи на экзамене! 🍀
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<!-- =====================================================================
+     ОТВЕТЫ
+     Каждый ответ — это блок <template data-q="НОМЕР"> … </template>.
+     Номер вопроса и сам вопрос подставляются автоматически,
+     поэтому новые ответы достаточно вставлять перед строкой
+     «КОНЕЦ ОТВЕТОВ» в любом порядке.
+     ===================================================================== -->
+<div id="answers" hidden>
+
+<template data-q="1">
+<p>История Казахстана — это наука о прошлом людей, которые жили на земле нынешнего Казахстана, начиная с самых древних времён (примерно миллион лет назад, когда здесь появились первые люди) и до наших дней. Важно понимать, что она рассказывает не только о казахах. Она изучает всех, кто жил на этой земле: древних охотников каменного века, скотоводов эпохи бронзы, саков, усуней, тюрков, кыпчаков, а затем казахский народ и все народы, которые живут в Казахстане сегодня.</p>
+<p>Предмет истории Казахстана, то есть то, что она изучает, очень широкий. Это то, как люди добывали еду и вели хозяйство, как строили жилища и города, как появлялись и распадались государства, как шли войны и заключался мир, во что люди верили, какие песни пели и какие книги писали. Отдельно изучаются связи с соседями: Китаем, Ираном, Средней Азией, Россией. Казахстан всегда стоял на перекрёстке дорог между Востоком и Западом, поэтому его историю невозможно понять без истории всей Великой Степи и Евразии. Изучать её нужно, чтобы знать свои корни, сохранять память народа и учиться на ошибках и успехах прошлого.</p>
+<p>Чтобы история была настоящей наукой, а не набором сказок, историки следуют определённым принципам, то есть главным правилам. Первый — принцип объективности: опираться только на проверенные факты, сравнивать разные источники и не подгонять прошлое под то, что хочется увидеть. Второй — принцип историзма: любое событие надо рассматривать в его времени, в развитии и в связи с другими событиями. Например, нельзя судить поступки хана XVII века по законам XXI века — нужно понять, какой тогда была жизнь. Часто называют ещё принцип социального подхода (учитывать интересы разных групп людей — правителей и простых людей, богатых и бедных) и принцип альтернативности (помнить, что у истории в каждый момент было несколько возможных путей, и выяснять, почему победил именно этот).</p>
+<p>Методы — это способы, которыми историк работает. Хронологический метод раскладывает события по порядку во времени, как ленту. Сравнительно-исторический метод сравнивает похожие явления, например восстания разных лет или разные кочевые государства, и ищет в них общее и различное. Ретроспективный метод — это взгляд назад: по сохранившимся следам (например, по обычаям, которые дожили до XIX века) учёный восстанавливает более древнюю картину. Системный метод учит видеть общество как единое целое, где хозяйство, власть и культура связаны между собой. Метод периодизации делит длинную историю на понятные периоды — эпохи. Кроме того, история постоянно берёт помощь у других наук: археологии (раскопки), этнографии (быт и обычаи), антропологии (внешний облик людей), лингвистики (языки), нумизматики (монеты).</p>
+<p class="main-point"><strong>Главное: история Казахстана изучает жизнь всех людей на земле Казахстана с древности до наших дней; главные её принципы — объективность и историзм, а главные методы — хронологический, сравнительно-исторический, ретроспективный и системный.</strong></p>
+</template>
+
+<template data-q="2">
+<p>Исторический источник — это всё, что осталось от прошлого и может о нём рассказать. Мы не можем вернуться во времени, поэтому узнаём о прошлом только через такие «следы». Источником может быть каменный топор, древний курган, монета, летопись, письмо хана, народная песня, старая фотография и даже слово в языке. Историк работает с источником как следователь: выясняет, кто, когда и зачем его создал и можно ли ему доверять.</p>
+<p>Источники обычно делят на несколько групп. Вещественные — это предметы, которые находят археологи: орудия труда, оружие, украшения, остатки жилищ и курганы. Для древнейшей истории Казахстана, когда письменности ещё не было, это главный источник. Письменные — это тексты. О наших землях писали соседи: древнегреческий историк Геродот (V век до н.э.) рассказывал о саках и массагетах, китайские хроники (например, «Исторические записки» Сыма Цяня) — о хунну и усунях, арабские и персидские путешественники — о городах на Шёлковом пути. Очень важны труды наших земляков: Махмуд Кашгари в 1070-х годах составил словарь тюркских языков «Диван лугат ат-турк», Мухаммед Хайдар Дулати в XVI веке написал книгу «Тарих-и Рашиди», где впервые рассказано об образовании Казахского ханства, а Кадыргали Жалаири в 1602 году создал «Сборник летописей». Есть ещё устные источники — эпос, легенды, шежире (родословные), песни жырау. Есть этнографические (обычаи, одежда, юрта), лингвистические (названия рек, гор, слова языка), а для новейшего времени — фото, кино и аудиозаписи.</p>
+<p>Историография — это «история изучения истории». Если источник рассказывает о самом событии, то историография рассказывает, какие учёные изучали это событие, что они писали и как менялись их взгляды. Например, историография восстания Кенесары — это обзор всех книг и статей о нём, от XIX века до наших дней.</p>
+<p>Историографию истории Казахстана можно представить как несколько этапов. Сначала были средневековые авторы — Кашгари, Дулати, Жалаири. Затем, в XVIII–XIX веках, нашу степь изучали российские учёные и путешественники; особенно известен Алексей Левшин, который в 1832 году выпустил большое «Описание киргиз-казачьих орд и степей» (казахов тогда в России называли киргиз-кайсаками). В XIX веке появился первый казахский учёный — Шокан Валиханов. В начале XX века о прошлом своего народа писали деятели Алаш. В советское время история изучалась много, но под строгим контролем идеологии: историка Ермухана Бекмаханова даже арестовали за книгу о Кенесары. После обретения независимости в 1991 году начался новый этап: были открыты архивы, пересмотрены «белые пятна» (голод, репрессии, Алаш), приняты программы «Культурное наследие» и «Народ в потоке истории».</p>
+<p class="main-point"><strong>Главное: исторический источник — это любой след прошлого (вещь, текст, предание), а историография — история того, как учёные изучали прошлое; важнейшие ранние источники по нашей истории — Кашгари, Дулати («Тарих-и Рашиди») и Жалаири.</strong></p>
+</template>
+
+<template data-q="3">
+<p>Каменный век — самый долгий период в истории человечества. Он так называется потому, что главные орудия люди делали из камня. Учёные делят его на несколько частей. Палеолит, или древний каменный век, длился примерно от 2,5 миллиона до 12 тысяч лет назад; его делят на ранний (нижний), средний и поздний (верхний) палеолит. Затем идёт мезолит, или средний каменный век, — примерно 12–7 тысяч лет назад. Потом неолит, новый каменный век, — примерно V–III тысячелетия до нашей эры. Завершает каменный век энеолит — медно-каменный век, когда рядом с камнем появилась первая медь. Учёные называют немного разные даты, поэтому на экзамене важнее понимать порядок эпох и их суть. На территории Казахстана первые люди появились примерно миллион лет назад, в раннем палеолите.</p>
+<p>Антропосоциогенез — сложное слово, но смысл у него простой. Оно состоит из двух частей: «антропогенез» — происхождение человека, и «социогенез» — происхождение общества. То есть это процесс, в ходе которого древнее существо постепенно превратилось в человека, а стая — в человеческое общество. Эти два процесса шли одновременно и помогали друг другу.</p>
+<p>Ступени развития человека выглядели примерно так. Сначала были австралопитеки (около 4 миллионов лет назад, Африка) — они уже ходили на двух ногах, но ещё не были людьми. Около 2,5 миллиона лет назад появился «человек умелый», который начал делать первые простые каменные орудия. Затем «человек прямоходящий» научился пользоваться огнём и впервые вышел из Африки в Азию и Европу — именно такие люди могли первыми прийти на территорию Казахстана. Позже жили неандертальцы: они хоронили умерших и делали более аккуратные орудия. И наконец появился «человек разумный» — наш прямой предок; в Европе и Азии его ранних представителей часто называют кроманьонцами.</p>
+<p>У антропосоциогенеза есть нерешённые проблемы, о которых учёные спорят до сих пор. Первая — где прародина человечества. Большинство учёных считает, что это Африка, а оттуда люди расселились по миру, но есть и другие мнения. Вторая — что именно сделало человека человеком: труд и изготовление орудий, прямохождение, рост мозга, появление речи или использование огня. Скорее всего, всё вместе. Третья — как появилось общество: от небольших групп древних людей к родовой общине, где жили родственники, вместе добывали пищу и делили её. Четвёртая — когда возникли речь, искусство и первые религиозные представления. Эти вопросы изучают вместе археологи, антропологи и генетики.</p>
+<p class="main-point"><strong>Главное: каменный век делится на палеолит, мезолит, неолит и энеолит; антропосоциогенез — это одновременное появление человека и человеческого общества, а люди появились в Казахстане примерно миллион лет назад.</strong></p>
+</template>
+
+<template data-q="4">
+<p>Первые люди пришли на землю Казахстана примерно миллион лет назад, в эпоху раннего палеолита. Самые древние стоянки (места, где люди жили, охотились и делали орудия) найдены в горах Каратау на юге Казахстана: Борыказган, Танирказган, Арыстанды, а также Кошкурган и Шоктас в Туркестанской области. Ранние стоянки есть и в Центральном Казахстане, например Семизбугу в Карагандинской области. Каратау привлекал людей тем, что там было много кремня — камня, из которого удобно делать острые орудия, — а также вода и дичь.</p>
+<p>Хозяйство древних людей было простым: они добывали готовое из природы. Мужчины охотились — сначала большими группами загоняли крупных животных (мамонтов, носорогов, диких быков и лошадей), а женщины и дети собирали съедобные растения, корни и ягоды. Это называется присваивающим хозяйством. Жили родовыми общинами, огонь был в центре жизни: он грел, защищал от зверей и позволял готовить пищу. В позднем палеолите появились постоянные жилища, например на стоянке Шульбинка в Восточном Казахстане. Важный поворот произошёл в неолите: люди начали приручать животных и выращивать растения, то есть перешли к производящему хозяйству. В неолите в Казахстане известны атбасарская культура (север и центр) и келтеминарская культура (Приаралье).</p>
+<p>Каменная индустрия, то есть техника изготовления орудий, развивалась очень медленно, но заметно. В раннем палеолите делали грубые орудия: чопперы (камень, заострённый ударами с одной стороны) и ручные рубила — тяжёлые универсальные «ножи-топоры» в форме миндаля. В среднем палеолите научились заранее подготавливать камень и откалывать от него ровные пластины; так получались скребки и остроконечники. В позднем палеолите появились тонкие длинные пластины и составные орудия. В мезолите изобрели лук и стрелы, а в орудия вставляли маленькие острые камешки — микролиты. В неолите камень научились шлифовать, сверлить и пилить, появилась глиняная посуда.</p>
+<p>Вместе с хозяйством рождались религия и искусство. Ещё неандертальцы хоронили умерших — значит, они уже думали о том, что бывает после смерти. Учёные выделяют древнейшие формы верований: тотемизм (вера в родство своего рода с каким-то животным), анимизм (вера в то, что у всего есть душа), магию (обряды, чтобы повлиять на удачную охоту) и фетишизм (поклонение предметам). Искусство началось с украшений, рисунков и узоров на камне и кости. В позднем каменном веке на скалах появились первые рисунки животных и людей — петроглифы, а в неолите люди стали украшать глиняную посуду узорами.</p>
+<p class="main-point"><strong>Главное: древнейшие стоянки Казахстана (около миллиона лет назад) находятся в горах Каратау — Борыказган, Танирказган, Арыстанды; люди прошли путь от грубых рубил и охоты к луку, шлифованным орудиям, скотоводству и первым верованиям.</strong></p>
+</template>
+
+<template data-q="5">
+<p>Природа Казахстана в каменном веке была совсем не такой, как сейчас. Эта эпоха совпала с ледниковым периодом: на Земле несколько раз сильно холодало, на севере Европы и Азии лежали огромные ледники, а потом снова теплело. Большая часть Казахстана ледником покрыта не была, но климат здесь был намного холоднее и суровее. На месте нынешних степей лежала холодная тундростепь — открытая равнина с травами и редкими кустарниками.</p>
+<p>В такой природе жили крупные животные, которых сегодня нет: шерстистые мамонты, шерстистые носороги, пещерные львы и медведи, гигантские олени, а также дикие быки, бизоны, лошади и сайгаки. Именно на них охотились люди палеолита. Чтобы выжить в холоде, людям пришлось освоить огонь, шить одежду из шкур и строить тёплые жилища. Можно сказать, что суровая природа «заставляла» человека быстрее учиться.</p>
+<p>Уровень воды тоже сильно менялся. Каспийское море в отдельные периоды разливалось гораздо шире, чем сейчас, и заливало большие участки Западного Казахстана; учёные называют такие разливы трансгрессиями. Аральское море и озёра то увеличивались, то уменьшались. Рядом с реками и озёрами всегда было больше животных и рыбы, поэтому стоянки людей чаще всего находят по берегам древних рек и в предгорьях, как в Каратау.</p>
+<p>Примерно 12 тысяч лет назад последний ледниковый период закончился, и климат стал похожим на нынешний. Это совпало с началом мезолита. Мамонты и шерстистые носороги вымерли — из-за потепления и, возможно, из-за охоты людей. Появились привычные нам степи, леса на севере и пустыни на юге. Добыча стала мельче и быстрее: сайгаки, косули, дикие лошади, птицы. Поэтому люди изобрели лук и стрелы, стали больше ловить рыбу и собирать растения. Позже, в неолите, климат то становился влажнее, то суше, и именно эти изменения подтолкнули людей к приручению животных и к оседанию у воды. Так изменения природы прямо влияли на образ жизни древних людей.</p>
+<p class="main-point"><strong>Главное: в палеолите в Казахстане было холодно, по тундростепи ходили мамонты и носороги; около 12 тысяч лет назад ледниковый период закончился, крупные звери вымерли, и люди перешли к луку, рыболовству, а затем к скотоводству.</strong></p>
+</template>
+
+<template data-q="6">
+<p>Долгое время считалось, что в древнем каменном веке людей на территории Казахстана не было. Отдельные каменные орудия находили случайно ещё в XIX и начале XX века, но настоящее изучение началось только в середине XX века. Главная заслуга здесь принадлежит казахстанскому археологу Хамиту Алпысбаеву. В 1957–1958 годах в горах Каратау на юге Казахстана он открыл первые стоянки палеолита — Борыказган, Танирказган, Акколь и другие. Это было настоящее открытие: оказалось, что люди жили здесь сотни тысяч лет назад. Алпысбаева по праву называют основателем изучения палеолита в Казахстане.</p>
+<p>Почти в те же годы геолог и археолог Алимбек Медоев исследовал Центральный Казахстан (Сарыарку). Он нашёл много древних стоянок и мастерских по изготовлению орудий, в том числе Семизбугу, и показал, что люди каменного века жили не только на юге, но и в центре страны. Медоев также изучал наскальные рисунки.</p>
+<p>Ещё раньше, в 1930–1940-е годы, большая Хорезмская экспедиция под руководством Сергея Толстова исследовала Приаралье и открыла неолитическую келтеминарскую культуру — культуру рыболовов и охотников, живших у Арала и в низовьях Амударьи и Сырдарьи. Позже, во второй половине XX века, на севере и в центре Казахстана изучали атбасарскую неолитическую культуру, а в 1980 году археолог Виктор Зайберт открыл знаменитое поселение Ботай в Северном Казахстане — одно из самых известных мест в мире, связанных с ранним приручением лошади.</p>
+<p>Большой вклад внёс археолог Жакен Таймагамбетов. Он исследовал стоянку позднего палеолита Шульбинка на реке Иртыш в Восточном Казахстане (её пришлось срочно изучать до того, как место затопило водохранилище), а также стоянки Кошкурган и Шоктас на юге, возраст которых оценивается в сотни тысяч лет. В последние десятилетия казахстанские учёные работают вместе с российскими и зарубежными коллегами: они продолжают раскопки в Каратау, изучают многослойные стоянки Восточного Казахстана, где слой за слоем видно, как менялась жизнь людей на протяжении десятков тысяч лет, и используют современные методы — точное определение возраста находок и анализ ДНК.</p>
+<p class="main-point"><strong>Главное: первые палеолитические стоянки Казахстана открыл Х. Алпысбаев в Каратау в 1957–1958 годах; Центральный Казахстан изучал А. Медоев, келтеминарскую культуру — С. Толстов, Ботай открыл В. Зайберт в 1980 году, Шульбинку исследовал Ж. Таймагамбетов.</strong></p>
+</template>
+
+<template data-q="7">
+<p>Энеолит — это последний этап каменного века, его ещё называют медно-каменным веком. Слово составлено из двух частей: латинского «эне» (медь) и греческого «литос» (камень). Это время, когда люди впервые познакомились с металлом — медью, — но ещё продолжали делать большую часть орудий из камня. Медь была мягкой и редкой, поэтому из неё делали в основном небольшие вещи: шилья, ножички, украшения. На территории Великой Степи (огромных степей от Дуная до Алтая, куда входит и Казахстан) энеолит приходится примерно на IV–III тысячелетия до нашей эры.</p>
+<p>Самое важное событие этой эпохи для степей — приручение лошади. Если раньше на лошадей только охотились, то теперь их стали держать в хозяйстве: ради мяса, молока, шкур, а со временем и для езды верхом. Это изменило всю жизнь степных людей: они смогли быстрее передвигаться, пасти большие стада и поддерживать связи на огромных расстояниях. Вместе с лошадью разводили и другой скот. Так в степи постепенно утверждалось скотоводство, а охота и рыболовство становились подсобными занятиями.</p>
+<p>На территории Казахстана энеолит хорошо представлен ботайской культурой на севере (о ней отдельный вопрос) и родственной ей терсекской культурой в Тургайской степи; учёные часто объединяют их в ботайско-терсекскую общность. Люди этих культур жили в посёлках из полуземлянок — жилищ, наполовину углублённых в землю, с крышей из жердей и дёрна. На западе, в прикаспийских степях, в это время жили племена, близкие к знаменитой ямной культуре Восточной Европы, — они хоронили умерших в ямах под курганами.</p>
+<p>В энеолите менялось и общество. Появилось больше имущества (стада, медные вещи), и одни семьи становились богаче других. Мужчина-скотовод и охотник играл всё более важную роль. Племена обменивались товарами, а значит, и идеями. Появились первые курганы — насыпи над могилами, которые потом станут привычной частью степного пейзажа. Энеолит подготовил наступление бронзового века, когда металл стал главным материалом.</p>
+<p class="main-point"><strong>Главное: энеолит (IV–III тыс. до н.э.) — медно-каменный век, когда появилась первая медь, а главное — в степях приручили лошадь; в Казахстане это ботайская и терсекская культуры.</strong></p>
+</template>
+
+<template data-q="8">
+<p>Ботайская культура — одна из самых знаменитых археологических культур Казахстана, о ней знают учёные всего мира. Её название идёт от поселения Ботай, которое находится в Айыртауском районе Северо-Казахстанской области, на берегу небольшой речки Иманбурлык. Поселение открыл в 1980 году археолог Виктор Зайберт, и он же много лет вёл там раскопки. Люди жили здесь примерно 5,5 тысячи лет назад (около 3700–3100 годов до нашей эры), то есть в эпоху энеолита.</p>
+<p>Ботай — это большой древний посёлок, в котором найдено более 150 жилищ. Дома были полуземлянками: яму в земле накрывали крышей из жердей, покрытой дёрном и глиной. Внутри был очаг. Жилища стояли тесно, их соединяли проходы, так что посёлок напоминал улицы. Рядом найдено много похожих поселений, например Красный Яр и Васильковка, поэтому учёные говорят не об одном посёлке, а о целой культуре Северного Казахстана.</p>
+<p>Самое удивительное в Ботае — кости. Археологи нашли сотни тысяч костей животных, и почти все они принадлежат лошадям. Значит, вся жизнь ботайцев была связана с лошадью. На зубах некоторых лошадей видны следы, которые, по мнению многих учёных, оставили удила (часть упряжи во рту лошади), а на стенках глиняных горшков найдены остатки жира кобыльего молока. Это стало сильным доводом в пользу того, что именно здесь одними из первых в мире приручили лошадь, пили молоко, а возможно, уже ездили верхом. В 2018 году генетики выяснили, что ботайские лошади — предки лошади Пржевальского, а не современных домашних лошадей. Поэтому спор о том, были ли ботайские лошади полностью домашними, продолжается, но то, что ботайцы жили «вместе с лошадью» и держали её в хозяйстве, признают все.</p>
+<p>Из камня ботайцы делали наконечники стрел и копий, ножи и скребки, из кости — орудия для обработки шкур и даже детали упряжи. Посуда была глиняной, с узорами из оттисков и линий. Сохранились и следы верований: особые захоронения и черепа лошадей, положенные с какими-то обрядами, — значит, лошадь была для них не только пищей, но и священным животным. Ботайская культура показывает, что история лошади, которая так важна для казахского народа, уходит на этой земле в глубину тысячелетий.</p>
+<p class="main-point"><strong>Главное: Ботай (Северо-Казахстанская обл.) открыт В. Зайбертом в 1980 году; это энеолитический посёлок примерно 3700–3100 гг. до н.э., где почти все кости принадлежат лошадям — один из самых ранних в мире примеров приручения лошади.</strong></p>
+</template>
+
+<template data-q="9">
+<p>Бронзовый век на территории Казахстана продолжался примерно с конца III до начала I тысячелетия до нашей эры. Бронза — это сплав меди с оловом, она намного твёрже чистой меди. Казахстану повезло: здесь были богатые месторождения меди (в Центральном Казахстане, например в районе Жезказгана) и олова (в Восточном Казахстане, в Калбинских горах). Поэтому древние жители стали одними из самых умелых металлургов Евразии. Они добывали руду, плавили её в печах и отливали в формах ножи, кинжалы, наконечники копий и стрел, серпы, топоры и украшения.</p>
+<p>Главная культура этого времени — андроновская. Своё название она получила от села Андроново под Ачинском в Сибири, где её впервые нашли в 1914 году. Андроновские племена жили на огромной территории от Урала до Енисея и от Сибири до Средней Азии, а Казахстан был её сердцем. Многие учёные считают андроновцев предками индоиранских народов, но это научная гипотеза, а не окончательно доказанный факт. Андроновскую культуру делят на этапы: раннюю (её варианты — алакульский и федоровский) и позднюю. В позднем бронзовом веке в Центральном Казахстане сложилась бегазы-дандыбаевская культура, названная по могильникам Бегазы и Дандыбай: её отличают большие каменные мавзолеи для знати.</p>
+<p>Известных памятников очень много. В Центральном Казахстане — поселения и могильники на реке Атасу, Бегазы, Дандыбай, древние медные рудники Жезказгана. На севере и в Костанайской области — Алексеевское поселение, Петровка, Садчиковка. В Семиречье — Тамгалы со знаменитыми наскальными рисунками. В Восточном Казахстане — рудники и поселения Калбы. Обычно жили в посёлках у рек, в больших полуземлянках, где могли жить по несколько семей. Хоронили умерших под курганами с каменными оградами; федоровцы часто сжигали умерших, а алакульцы хоронили их в скорченной позе.</p>
+<p>Хозяйство было комплексным, то есть смешанным. Главным было отгонное скотоводство: разводили коров, овец и лошадей, летом угоняли стада на дальние пастбища, а зимой возвращались в посёлки. Рядом с поселениями занимались простым земледелием (мотыгой выращивали ячмень и просо), а также металлургией, гончарным делом и ткачеством. В это время появились колесницы — лёгкие двухколёсные повозки, в которые запрягали лошадей. К концу бронзового века климат стал суше, и люди всё больше переходили к подвижному скотоводству — так готовился переход к кочевому образу жизни саков.</p>
+<p class="main-point"><strong>Главное: бронзовый век в Казахстане — это прежде всего андроновская культура (открыта в 1914 году у с. Андроново); её памятники — Атасу, Алексеевка, Бегазы, Дандыбай, Тамгалы, а основа хозяйства — скотоводство, земледелие и металлургия на меди Жезказгана и олове Калбы.</strong></p>
+</template>
+
+<template data-q="10">
+<p>Искусство эпохи бронзы — это особый мир образов, по которому мы можем понять, во что верили и чем восхищались люди 3–4 тысячи лет назад. Самое яркое наследие этой эпохи — петроглифы, то есть рисунки, выбитые на скалах. Люди острым камнем или металлическим инструментом выбивали на тёмной поверхности камня фигуры, и они сохранились до наших дней.</p>
+<p>Самый знаменитый памятник — Тамгалы в Алматинской области, примерно в 170 километрах к северо-западу от Алматы. В ущелье на скалах около пяти тысяч рисунков разных эпох, но самые известные созданы в бронзовом веке. Это изображения «солнцеголовых» существ — фигур людей, у которых вместо головы круг с лучами, как солнце. Учёные считают, что это божества или предки, связанные с культом солнца. Там же изображены сцены танцев, охоты, жертвоприношений, быки, лошади, колесницы. В 2004 году Тамгалы включили в Список всемирного наследия ЮНЕСКО — это первый памятник Казахстана в этом списке. Много петроглифов есть и в горах Ешкиольмес в Жетысу, в Кулжабасы и в других местах.</p>
+<p>Второе важное направление — прикладное искусство, то есть украшение полезных вещей. Глиняную посуду андроновцы покрывали красивым геометрическим орнаментом: треугольниками, ромбами, зигзагами, меандром (узором в виде ломаной ленты). Эти узоры наносили штампами и палочками, и они часто напоминают ковры и вышивку. Многие учёные видят в этих узорах далёких «родственников» будущего казахского орнамента. Мастера-металлурги делали бронзовые украшения — браслеты, подвески, серьги, иногда покрытые тонким золотом, а также красиво отделанные кинжалы и ножи.</p>
+<p>Был в бронзовом веке и свой «архитектурный» стиль. В позднюю эпоху в Центральном Казахстане знать хоронили в больших мавзолеях из каменных плит — например, в Бегазы и Дандыбае. Это уже настоящие сооружения, построенные по плану, с оградами и коридорами. В конце эпохи появились оленные камни — высокие каменные столбы с изображениями летящих оленей. Всё это искусство было тесно связано с религией: люди почитали солнце, огонь, небо и предков, и в рисунках и узорах выражали свои представления о мире.</p>
+<p class="main-point"><strong>Главное: главные памятники искусства бронзы — петроглифы Тамгалы с «солнцеголовыми» божествами (в списке ЮНЕСКО с 2004 года), геометрический орнамент на андроновской посуде и каменные мавзолеи Бегазы и Дандыбая.</strong></p>
+</template>
+
+<!-- ======= КОНЕЦ ОТВЕТОВ: новые <template data-q="…"> вставлять над этой строкой ======= -->
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Эпохи ---------- */
+  var EPOCHS = [
+    { n: 1,  from: 1,  to: 2,  emoji: '📜', color: '#2f6f8f', title: 'Введение в историю Казахстана', years: 'Наука о прошлом', phrase: 'С чего начинается история: что она изучает и откуда мы знаем о прошлом.' },
+    { n: 2,  from: 3,  to: 10, emoji: '🪨', color: '#8a6440', title: 'Каменный и бронзовый век', years: '≈ 1 млн лет назад — IX в. до н.э.', phrase: 'От первых каменных рубил до бронзовых мечей, колесниц и солнцеголовых богов Тамгалы.' },
+    { n: 3,  from: 11, to: 17, emoji: '🏹', color: '#b07a1e', title: 'Ранние кочевники: саки, хунну, усуни, канглы', years: 'VIII в. до н.э. — V в. н.э.', phrase: 'Время всадников, золотых воинов и великих кочевых союзов.' },
+    { n: 4,  from: 18, to: 24, emoji: '🐫', color: '#1f8580', title: 'Средневековье: тюрки, Караханиды, Шёлковый путь', years: 'VI — начало XIII в.', phrase: 'Тюркские каганаты, караванные города и великие мыслители Степи.' },
+    { n: 5,  from: 25, to: 29, emoji: '⚔️', color: '#9a4a36', title: 'Монгольская эпоха и рождение казахского народа', years: 'XIII — XV вв.', phrase: 'Нашествие, Золотая Орда и долгий путь к единому народу.' },
+    { n: 6,  from: 30, to: 36, emoji: '🏕️', color: '#1c6aa0', title: 'Казахское ханство', years: 'XV — XVIII вв.', phrase: 'Первое государство казахов: ханы, законы и защита родной степи.' },
+    { n: 7,  from: 37, to: 48, emoji: '🦅', color: '#5f5592', title: 'Казахстан в составе Российской империи', years: 'XVIII — XIX вв.', phrase: 'Присоединение к России, восстания батыров и первые просветители.' },
+    { n: 8,  from: 49, to: 59, emoji: '📰', color: '#337a52', title: 'Начало XX века, революции и Алаш', years: '1900 — 1920', phrase: 'Газеты и журналы, восстание 1916 года и мечта об автономии.' },
+    { n: 9,  from: 60, to: 69, emoji: '🏭', color: '#a2423f', title: 'Советский Казахстан 1920–1930-х годов', years: '1920 — 1930-е', phrase: 'Новая республика, коллективизация, великий голод и репрессии.' },
+    { n: 10, from: 70, to: 72, emoji: '🎖️', color: '#6f6a2a', title: 'Великая Отечественная война', years: '1941 — 1945', phrase: 'Подвиг казахстанцев на фронте и в тылу.' },
+    { n: 11, from: 73, to: 81, emoji: '🚀', color: '#3a63a8', title: 'Послевоенный Казахстан', years: '1945 — 1991', phrase: 'Целина, космос, застой, Желтоксан и путь к свободе.' },
+    { n: 12, from: 82, to: 90, emoji: '☀️', color: '#0096b8', title: 'Независимый Казахстан', years: '1991 — наши дни', phrase: 'Суверенитет, государственные символы и стратегии нового Казахстана.' }
+  ];
+
+  /* ---------- Вопросы ---------- */
+  var Q = [
+    'Предмет истории Казахстана. Основные принципы и методы исторической науки.',
+    'Понятие об историческом источнике и историографии истории Казахстана.',
+    'Периодизация каменного века, основные проблемы антропосоциогенеза.',
+    'Каменный век на территории Казахстана: стоянки, хозяйство, развитие каменной индустрии, зарождение религии и искусства.',
+    'Ландшафтно-климатические изменения на территории Казахстана в эпоху каменного века.',
+    'Открытия археологических памятников каменного века на территории Казахстана.',
+    'Энеолит на территории Великой Степи.',
+    'Ботайская культура Северного Казахстана.',
+    'Племена Казахстана в эпоху бронзы: основные культурные стоянки.',
+    'Искусство эпохи бронзы.',
+    'Периодизация истории кочевничества.',
+    'Источники о сакских племенах: общая характеристика и классификация, информативные возможности.',
+    'Основные группы и территория расселения саков, их политическая история и хозяйственная деятельность.',
+    'Культура и искусство саков, общественный строй племён сакской эпохи.',
+    'Политическая история империи хунну.',
+    'Этнополитическое объединение усуней Семиречья и Тянь-Шаня.',
+    'Историко-культурное наследие Кангюй.',
+    'Тюркский и Западнотюркский каганаты.',
+    'Государства огузов, кимаков и кыпчаков.',
+    'Государство Караханидов.',
+    'Средневековые города Казахстана, ремёсла и торговля в VI–XV вв.',
+    'Великий Шёлковый путь на территории Казахстана. Взаимодействие культур. Духовная и материальная культура Казахской степи в VII–XI вв.',
+    'Ахмет Яссави, Аль-Фараби и их наследие.',
+    'Культура оседлого, городского и степного населения во второй половине IX – начале XIII веков.',
+    'Завоевание монголами территории Казахстана и последствия монгольского нашествия.',
+    'Политический и государственный строй Золотой Орды.',
+    'Антропологические и этнолингвистические процессы на территории Казахстана с древнейших времён до XIII в. Начало сложения казахской народности.',
+    'Государства на территории Казахстана в XIV–XV вв. (Ак-Орда, Восточный Дешт-и-Кыпчак, Могулистан).',
+    'Завершение образования казахской народности. Происхождение этнонима «казах». Казахские жузы: территория, племенной состав.',
+    'Образование Казахского ханства, предпосылки образования и первые ханы Жанибек и Керей.',
+    'Политическая история Казахского ханства в XVI–XVII вв.',
+    'Свод законов обычного права «Жеті Жарғы» в Казахском ханстве.',
+    'Социально-экономическое развитие Казахского ханства в XVI–XVII вв.',
+    'Материальная и духовная культура казахов в XVI–XVII вв.',
+    'Борьба казахского народа против джунгарской агрессии (XVII–XVIII вв.).',
+    'Казахско-русские отношения в XVI–XVII вв.',
+    'Процесс присоединения казахских земель к России 1731–1865 гг.',
+    'Восстание казахов Младшего жуза под предводительством Срыма Датова. Попытка ликвидации ханской власти в Младшем жузе.',
+    'Букеевская Орда: образование, политическое устройство, социально-экономическое развитие. Восстание казахов под предводительством Исатая Тайманова и Махамбета Утемисова.',
+    'Восстание казахов под руководством Кенесары Касымова.',
+    'Восстание сырдарьинских казахов под предводительством Ж. Нурмухамедова.',
+    'Ликвидация ханской власти: «Устав о сибирских киргизах», «Устав об оренбургских киргизах».',
+    'Культура Казахстана в XVIII–XIX вв.',
+    'Административно-политические реформы 60–90-х годов XIX века.',
+    'Административно-территориальное и судебное устройство в конце XIX в.: причины, содержание, значение.',
+    'Восстания в Уральской и Тургайской областях 1868–1869 гг., на Мангышлаке 1870 г.',
+    'Ш. Валиханов и его научное наследие, И. Алтынсарин и его роль в развитии образования в Казахстане, Абай Кунанбаев: «Слова назидания».',
+    'Социально-экономическое развитие Казахстана во второй половине XIX в.',
+    'Казахстан в начале XX в. и в период Российской революции 1905–1907 гг. Переселенческая политика самодержавия.',
+    'Начало политической деятельности казахской интеллигенции. Журнал «Айқап», газета «Қазақ».',
+    'Причины, повод и начало национально-освободительного восстания 1916 года. Основные очаги восстания.',
+    'Февральская революция 1917 года и образование новой власти. Областные казахские съезды и формирование казахских комитетов.',
+    'Общероссийские, региональные и национальные политические партии в Казахстане в 1917 г.',
+    'Идея создания единой Туркестанской национальной автономии и её поражение.',
+    'Деятельность М. Шокая.',
+    'Приход большевиков к власти. Декларация прав народов России. Установление советской власти в Казахстане. II Всеказахский съезд и образование Алаш-Орды.',
+    'Казахстан в годы гражданской войны.',
+    'Политика «военного коммунизма» и её осуществление в Казахстане.',
+    'Партия Алаш и её лидер А. Букейханов. Программа партии Алаш.',
+    'История КазНИТУ им. К.И. Сатпаева.',
+    'Образование и становление Казахской АССР.',
+    'Казахстан в годы НЭПа. Аграрные реформы второй половины 1920-х гг.',
+    'Земельно-водная реформа в Казахстане. Национально-государственное размежевание республик Туркестана.',
+    'Идея «Малого Октября». Осуществление коллективизации в Казахстане и её последствия. Политика раскулачивания.',
+    'Крестьянское сопротивление коллективизации в Казахстане. Массовый голод населения и его демографические последствия.',
+    'Дискуссия о путях индустриализации в Казахстане. Трудности и особенности. Индустриальное развитие Казахстана в 20–30-е гг. XX в.',
+    'Письмо «Пятерых». Письмо Т. Рыскулова И.В. Сталину.',
+    'Политические репрессии в Казахстане. ГУЛАГ и «Большой террор» в Казахстане.',
+    'Культурные преобразования в Казахстане в 20–30-е гг. XX в. Ликвидация неграмотности.',
+    'Казахстанцы на фронтах и в партизанских отрядах Великой Отечественной войны.',
+    'Казахстан — арсенал фронта в годы Великой Отечественной войны.',
+    'Депортация народов в Казахстан. Трудовые армии. Культ личности Сталина.',
+    'Изменения в общественно-политической жизни Казахстана в 1945–1965 гг.',
+    'Казахстан в период «хрущёвских» реформ. Целина — достижения и проблемы.',
+    'Казахстан в период нарастания кризиса советской социально-политической системы (1964–1985 гг.).',
+    'Анализ работ Е.Б. Бекмаханова, К.И. Сатпаева, О. Сулейменова.',
+    'Период «застоя» Л.И. Брежнева.',
+    'Обострение экологических проблем в Казахстане 1950–1980 гг.',
+    'Казахстан в период перестройки в СССР 1985–1991 гг.',
+    'Реабилитация деятелей Алаш.',
+    'Распад СССР. Образование СНГ.',
+    'Провозглашение государственной независимости Казахстана.',
+    'Декларация о государственном суверенитете Казахской ССР.',
+    'Политическое и социально-экономическое развитие Республики Казахстан.',
+    'Государственные символы Республики Казахстан.',
+    'Послания Президента Республики Казахстан К.К. Токаева народу Казахстана.',
+    'Реформы в системе образования Республики Казахстан.',
+    'Стратегия «Казахстан — 2050».',
+    'Государственная программа «Культурное наследие».',
+    'Государственная программа «Народ в потоке истории».'
+  ];
+  var TOTAL = Q.length;
+
+  /* ---------- Надёжное хранилище ---------- */
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var learned = {};
+  try {
+    var raw = store.get('hkz-learned');
+    if (raw) JSON.parse(raw).forEach(function (n) { learned[n] = true; });
+  } catch (e) { learned = {}; }
+  function saveLearned() {
+    try { store.set('hkz-learned', JSON.stringify(Object.keys(learned).map(Number))); } catch (e) {}
+  }
+
+  /* ---------- Ответы из шаблонов ---------- */
+  var answers = {};
+  document.querySelectorAll('#answers template[data-q]').forEach(function (t) {
+    answers[+t.getAttribute('data-q')] = t.innerHTML;
+  });
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function epochOf(n) { for (var i = 0; i < EPOCHS.length; i++) if (n >= EPOCHS[i].from && n <= EPOCHS[i].to) return EPOCHS[i]; }
+
+  var CHEV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+
+  /* ---------- Построение страницы ---------- */
+  var epochsBox = document.getElementById('epochs');
+  var toc = document.getElementById('toc');
+  var cards = {};
+  var tocChips = {};
+  var tocEpochs = {};
+
+  EPOCHS.forEach(function (ep) {
+    var count = ep.to - ep.from + 1;
+    var sec = el('section', 'epoch');
+    sec.id = 'epoch-' + ep.n;
+    sec.style.setProperty('--ep', ep.color);
+    if (ep.n > 1) sec.appendChild(el('div', 'epoch-divider'));
+    var cover = el('div', 'cover',
+      '<span class="cover-emoji" aria-hidden="true">' + ep.emoji + '</span>' +
+      '<div class="cover-kicker">Эпоха ' + ep.n + ' из ' + EPOCHS.length + '</div>' +
+      '<h2>' + ep.title + '</h2>' +
+      '<span class="cover-years">' + ep.years + '</span>' +
+      '<p>' + ep.phrase + '</p>' +
+      '<div class="cover-meta">Вопросы ' + ep.from + (count > 1 ? '–' + ep.to : '') + ' · ' + count + ' ' + plural(count, 'вопрос', 'вопроса', 'вопросов') + '</div>');
+    sec.appendChild(cover);
+
+    var tocItem = el('div', 'toc-epoch');
+    tocItem.style.setProperty('--ep', ep.color);
+    tocItem.appendChild(el('a', 'toc-link',
+      '<span class="e">' + ep.emoji + '</span><span>' + ep.title + '<small>' + ep.years + ' · ' + ep.from + '–' + ep.to + '</small></span>'));
+    tocItem.firstChild.href = '#epoch-' + ep.n;
+    var nums = el('div', 'toc-nums');
+    tocItem.appendChild(nums);
+    toc.appendChild(tocItem);
+    tocEpochs[ep.n] = tocItem;
+
+    for (var n = ep.from; n <= ep.to; n++) {
+      var card = buildCard(n, ep);
+      sec.appendChild(card);
+      cards[n] = card;
+      var a = el('a', answers[n] ? '' : 'pending', String(n));
+      a.href = '#q' + n;
+      a.setAttribute('data-q', n);
+      a.title = Q[n - 1];
+      nums.appendChild(a);
+      tocChips[n] = a;
+    }
+    epochsBox.appendChild(sec);
+  });
+
+  function plural(n, one, few, many) {
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+
+  function buildCard(n, ep) {
+    var card = el('article', 'card');
+    card.id = 'q' + n;
+    card.setAttribute('data-q', n);
+    var head = el('div', 'card-head');
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    head.setAttribute('aria-expanded', 'false');
+    head.innerHTML =
+      '<span class="num">' + n + '</span>' +
+      '<h3 class="q">' + esc(Q[n - 1]) + '</h3>' +
+      '<span class="head-side">' +
+        '<button class="learn-mini" type="button" aria-label="Отметить вопрос ' + n + ' как выученный" title="Выучил">✓</button>' +
+        '<span class="chev" aria-hidden="true">' + CHEV + '</span>' +
+      '</span>';
+    var body = el('div', 'card-body');
+    var inner = el('div', 'inner');
+    var answer = el('div', 'answer',
+      answers[n] || '<p class="pending-note">Ответ на этот вопрос ещё готовится и скоро появится здесь.</p>');
+    var foot = el('div', 'card-foot',
+      '<button class="learn-btn" type="button"></button>' +
+      '<button class="collapse-btn" type="button">Свернуть ↑</button>');
+    inner.appendChild(answer);
+    inner.appendChild(foot);
+    body.appendChild(inner);
+    card.appendChild(head);
+    card.appendChild(body);
+    return card;
+  }
+
+  /* ---------- Открытие и закрытие карточек ---------- */
+  function setOpen(card, open) {
+    card.classList.toggle('open', open);
+    card.querySelector('.card-head').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function openAndScroll(n) {
+    var card = cards[n];
+    if (!card) return;
+    if (card.classList.contains('hidden')) clearSearch();
+    setOpen(card, true);
+    requestAnimationFrame(function () { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  }
+
+  /* ---------- Отметка «выучил» ---------- */
+  function renderLearned(n) {
+    var on = !!learned[n];
+    var card = cards[n];
+    card.classList.toggle('is-learned', on);
+    card.querySelector('.learn-btn').textContent = on ? '✓ Выучено' : 'Отметить как выученный';
+    card.querySelector('.learn-mini').setAttribute('aria-pressed', on ? 'true' : 'false');
+    tocChips[n].classList.toggle('learned', on);
+  }
+  function toggleLearned(n) {
+    if (learned[n]) delete learned[n]; else learned[n] = true;
+    saveLearned();
+    renderLearned(n);
+    renderProgress();
+  }
+  function renderProgress() {
+    var c = Object.keys(learned).filter(function (k) { return k >= 1 && k <= TOTAL; }).length;
+    document.getElementById('progressFill').style.width = (c / TOTAL * 100) + '%';
+    document.getElementById('progressText').textContent = 'Выучено ' + c + ' из ' + TOTAL;
+    document.getElementById('progressTrack').setAttribute('aria-valuenow', c);
+  }
+  for (var i = 1; i <= TOTAL; i++) renderLearned(i);
+  renderProgress();
+
+  epochsBox.addEventListener('click', function (e) {
+    var card = e.target.closest('.card');
+    if (!card) return;
+    var n = +card.getAttribute('data-q');
+    if (e.target.closest('.learn-mini') || e.target.closest('.learn-btn')) {
+      e.stopPropagation();
+      toggleLearned(n);
+      return;
+    }
+    if (e.target.closest('.collapse-btn')) {
+      setOpen(card, false);
+      var top = card.getBoundingClientRect().top;
+      if (top < 0) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (e.target.closest('.card-head')) setOpen(card, !card.classList.contains('open'));
+  });
+  epochsBox.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card-head')) {
+      e.preventDefault();
+      var card = e.target.closest('.card');
+      setOpen(card, !card.classList.contains('open'));
+    }
+  });
+
+  document.getElementById('expandAll').addEventListener('click', function () {
+    Object.keys(cards).forEach(function (n) { setOpen(cards[n], true); });
+  });
+  document.getElementById('collapseAll').addEventListener('click', function () {
+    Object.keys(cards).forEach(function (n) { setOpen(cards[n], false); });
+  });
+
+  /* ---------- Оглавление и меню на телефоне ---------- */
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var menuBtn = document.getElementById('menuBtn');
+  function isMobile() { return window.matchMedia('(max-width: 980px)').matches; }
+  function openMenu() { sidebar.classList.add('open'); overlay.classList.add('show'); menuBtn.setAttribute('aria-expanded', 'true'); }
+  function closeMenu() { sidebar.classList.remove('open'); overlay.classList.remove('show'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  menuBtn.addEventListener('click', openMenu);
+  overlay.addEventListener('click', closeMenu);
+  document.getElementById('sidebarClose').addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+
+  toc.addEventListener('click', function (e) {
+    var chip = e.target.closest('a[data-q]');
+    var link = e.target.closest('a.toc-link');
+    if (chip) {
+      e.preventDefault();
+      if (isMobile()) closeMenu();
+      openAndScroll(+chip.getAttribute('data-q'));
+      history.replaceState(null, '', '#q' + chip.getAttribute('data-q'));
+    } else if (link) {
+      if (searchInput.value) clearSearch();
+      if (isMobile()) closeMenu();
+    }
+  });
+
+  /* Подсветка текущей эпохи в оглавлении */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var n = +en.target.id.replace('epoch-', '');
+          Object.keys(tocEpochs).forEach(function (k) { tocEpochs[k].classList.toggle('active', +k === n); });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.epoch').forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---------- Поиск ---------- */
+  var searchInput = document.getElementById('search');
+  var searchWrap = document.getElementById('searchWrap');
+  var searchInfo = document.getElementById('searchInfo');
+  var emptySearch = document.getElementById('emptySearch');
+  function norm(s) { return s.toLowerCase().replace(/ё/g, 'е'); }
+
+  function runSearch() {
+    var raw = searchInput.value.trim();
+    searchWrap.classList.toggle('has-text', raw.length > 0);
+    var q = norm(raw);
+    var shown = 0;
+    var isNum = /^\d{1,2}$/.test(q);
+    var words = q.split(/\s+/).filter(Boolean);
+    var re = null;
+    if (words.length && !isNum) {
+      re = new RegExp('(' + words.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
+    }
+    for (var n = 1; n <= TOTAL; n++) {
+      var card = cards[n];
+      var text = Q[n - 1];
+      var match = !q || (isNum ? n === +q : words.every(function (w) { return norm(text).indexOf(w) !== -1; }));
+      card.classList.toggle('hidden', !match);
+      var h = card.querySelector('.q');
+      if (match && re) {
+        // подсветка без учёта ё/е: ищем по нормализованному тексту и переносим позиции
+        h.innerHTML = highlight(text, words);
+      } else {
+        h.textContent = text;
+      }
+      if (match) shown++;
+    }
+    EPOCHS.forEach(function (ep) {
+      var any = false;
+      for (var n = ep.from; n <= ep.to; n++) if (!cards[n].classList.contains('hidden')) any = true;
+      document.getElementById('epoch-' + ep.n).classList.toggle('hidden', !any);
+    });
+    if (q) {
+      searchInfo.textContent = 'Найдено вопросов: ' + shown;
+      searchInfo.classList.toggle('show', shown > 0);
+      emptySearch.classList.toggle('show', shown === 0);
+      if (isNum && shown === 1) setOpen(cards[+q], true);
+    } else {
+      searchInfo.classList.remove('show');
+      emptySearch.classList.remove('show');
+    }
+  }
+  function highlight(text, words) {
+    var nt = norm(text);
+    var marks = [];
+    words.forEach(function (w) {
+      var i = 0;
+      while ((i = nt.indexOf(w, i)) !== -1) { marks.push([i, i + w.length]); i += w.length; }
+    });
+    if (!marks.length) return esc(text);
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var merged = [marks[0]];
+    for (var k = 1; k < marks.length; k++) {
+      var last = merged[merged.length - 1];
+      if (marks[k][0] <= last[1]) last[1] = Math.max(last[1], marks[k][1]); else merged.push(marks[k]);
+    }
+    var out = '', pos = 0;
+    merged.forEach(function (m) {
+      out += esc(text.slice(pos, m[0])) + '<mark>' + esc(text.slice(m[0], m[1])) + '</mark>';
+      pos = m[1];
+    });
+    return out + esc(text.slice(pos));
+  }
+  function clearSearch() { searchInput.value = ''; runSearch(); }
+
+  var timer;
+  searchInput.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(runSearch, 120); });
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { clearSearch(); searchInput.blur(); }
+    if (e.key === 'Enter') {
+      runSearch();
+      var first = document.querySelector('.card:not(.hidden)');
+      if (first) { setOpen(first, true); first.scrollIntoView({ behavior: 'smooth', block: 'start' }); searchInput.blur(); }
+    }
+  });
+  document.getElementById('searchClear').addEventListener('click', function () { clearSearch(); searchInput.focus(); });
+
+  /* ---------- Тема ---------- */
+  var themeBtn = document.getElementById('themeBtn');
+  function renderThemeBtn() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    store.set('hkz-theme', next);
+    renderThemeBtn();
+  });
+  renderThemeBtn();
+
+  /* ---------- Высота шапки (для отступов при прокрутке) ---------- */
+  var header = document.getElementById('siteHeader');
+  function syncHeader() { document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px'); }
+  syncHeader();
+  window.addEventListener('resize', syncHeader);
+
+  /* ---------- Кнопка «Наверх» ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 700);
+  }, { passive: true });
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ---------- Переход по ссылке вида #q15 ---------- */
+  function fromHash() {
+    var m = location.hash.match(/^#q(\d+)$/);
+    if (m) openAndScroll(+m[1]);
+  }
+  window.addEventListener('hashchange', fromHash);
+  if (location.hash) setTimeout(fromHash, 50);
+})();
+</script>
+</body>
+</html>
