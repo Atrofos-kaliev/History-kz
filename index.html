@@ -358,6 +358,47 @@ footer { border-top: 1px solid var(--card-border); max-width: 1240px; margin: 0 
 }
 
 
+
+/* ============ РЕЖИМЫ: ПОЛНОСТЬЮ / КРАТКО / ПРОВЕРКА ============ */
+.modes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 16px; }
+.seg { display: inline-flex; background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 4px; box-shadow: var(--shadow); }
+.seg button {
+  font-family: var(--sans); font-weight: 700; font-size: 13.5px; color: var(--muted);
+  border: 0; background: transparent; padding: 8px 14px; border-radius: 9px; transition: background .2s, color .2s;
+}
+.seg button[aria-pressed="true"] { background: #11283a; color: #fff; }
+[data-theme="dark"] .seg button[aria-pressed="true"] { background: var(--primary); color: #0e171f; }
+.only-new { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 7px; cursor: pointer; user-select: none; }
+.only-new input { width: 17px; height: 17px; accent-color: var(--learned); }
+.plan {
+  background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--gold);
+  border-radius: 14px; padding: 4px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+}
+.plan summary { font-family: var(--sans); font-weight: 700; font-size: 15px; padding: 12px 0; cursor: pointer; }
+.plan ol { margin: 4px 0 14px; padding-left: 22px; font-size: 16.5px; }
+.plan li { margin-bottom: 8px; }
+.plan li b { font-family: var(--sans); font-size: 14px; }
+.plan p { font-size: 15.5px; color: var(--muted); margin: 0 0 14px; }
+
+body.brief .card-body, body.quiz .card-body { grid-template-rows: 1fr; }
+body.brief .chev, body.quiz .chev, body.brief .collapse-btn, body.quiz .collapse-btn { display: none; }
+body.brief .card-head, body.quiz .card-head { cursor: default; padding-bottom: 8px; }
+body.brief .answer p:not(.main-point), body.quiz .answer p:not(.main-point) { display: none; }
+body.brief .answer .main-point, body.quiz .answer .main-point { margin-top: 0; }
+body.brief .card-foot, body.quiz .card-foot { padding-bottom: 16px; }
+body.quiz .answer .main-point:not(.revealed) { position: relative; cursor: pointer; }
+body.quiz .answer .main-point:not(.revealed) strong { filter: blur(7px); user-select: none; }
+body.quiz .answer .main-point:not(.revealed)::after {
+  content: "Вспомни ответ — потом нажми, чтобы проверить"; position: absolute; inset: 0;
+  display: grid; place-items: center; text-align: center; padding: 0 12px;
+  font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--text);
+}
+body.only-new .card.is-learned { display: none; }
+@media (max-width: 640px) {
+  .seg button { padding: 8px 11px; font-size: 13px; }
+  .plan { padding: 2px 16px; }
+}
+
 /* ============ ОЗВУЧКА ============ */
 .listen-btn {
   font-family: var(--sans); font-weight: 700; font-size: 14px;
@@ -475,6 +516,24 @@ body.has-player footer { padding-bottom: 110px; }
   </aside>
 
   <main id="main">
+    <div class="modes">
+      <div class="seg" id="modeSeg" role="group" aria-label="Режим просмотра">
+        <button type="button" data-mode="full" aria-pressed="true">Полностью</button>
+        <button type="button" data-mode="brief" aria-pressed="false">Кратко</button>
+        <button type="button" data-mode="quiz" aria-pressed="false">Проверка</button>
+      </div>
+      <label class="only-new"><input type="checkbox" id="onlyNew"> Только невыученные</label>
+    </div>
+    <details class="plan" id="plan">
+      <summary>Если времени мало: всё за 2 часа</summary>
+      <p>Полные ответы звучат около 4,5 часа, поэтому за два часа учим главное, а подробности добираем там, где тема незнакома.</p>
+      <ol>
+        <li><b>0:00–0:30 · Кратко + слушать.</b> Включи режим «Кратко», нажми «Слушать» у вопроса 1 и слушай все 90 «Главное» подряд (около 25 минут; можно ускорить до 1.15×). Смотри в текст, пока слушаешь.</li>
+        <li><b>0:30–1:15 · Полностью, по эпохам.</b> Пройди эпохи по порядку: у каждого вопроса прочитай первый абзац и «Главное». Если тема совсем незнакома, прочитай ответ целиком.</li>
+        <li><b>1:15–1:45 · Проверка.</b> Включи режим «Проверка»: прочитай вопрос, вслух своими словами расскажи ответ, нажми, чтобы сверить. Вспомнил — нажми «Отметить как выученный».</li>
+        <li><b>1:45–2:00 · Добивка.</b> Включи «Только невыученные» и пройди оставшиеся вопросы ещё раз в режиме «Кратко».</li>
+      </ol>
+    </details>
     <div class="intro">
       <b>Как пользоваться.</b> Нажми на вопрос, чтобы открыть ответ. Кружок справа — отметка «выучил», она сохраняется в браузере.
       В поиске можно набрать номер вопроса (например, <b>40</b>) или слова из него (например, <b>Кенесары</b>).
@@ -1814,6 +1873,7 @@ body.has-player footer { padding-bottom: 110px; }
   function buildChunks(n) {
     var chunks = [{ p: -1, text: 'Вопрос ' + n + '. ' + speakable(Q[n - 1]) }];
     cards[n].querySelectorAll('.answer p').forEach(function (p, i) {
+      if (isBrief() && !p.classList.contains('main-point')) return;
       splitSentences(speakable(p.textContent)).forEach(function (t) { chunks.push({ p: i, text: t }); });
     });
     return chunks;
@@ -1853,8 +1913,10 @@ body.has-player footer { padding-bottom: 110px; }
   }
 
   /* --- режим MP3 --- */
-  function mp3Src(n) { return 'audio/q' + (n < 10 ? '0' : '') + n + '.mp3'; }
+  function isBrief() { return typeof MODE !== 'undefined' && MODE !== 'full'; }
+  function mp3Src(n) { return 'audio/' + (isBrief() ? 'k' : 'q') + (n < 10 ? '0' : '') + n + '.mp3'; }
   function paraAt(n, t) {
+    if (isBrief()) return cards[n].querySelectorAll('.answer p').length - 1;
     var tm = TIMINGS[n]; if (!tm) return -1;
     var idx = -1;
     for (var i = 0; i < tm.p.length; i++) if (t >= tm.p[i]) idx = i;
@@ -1907,9 +1969,18 @@ body.has-player footer { padding-bottom: 110px; }
   function restartChunk() { tts.token++; synth.cancel(); setTimeout(speakCurrent, 60); }
 
   /* --- управление --- */
+  function visibleNext(n, dir) {
+    for (var k = n + dir; k >= 1 && k <= TOTAL; k += dir) {
+      var c = cards[k];
+      if (c.classList.contains('hidden')) continue;
+      if (document.body.classList.contains('only-new') && c.classList.contains('is-learned')) continue;
+      return k;
+    }
+    return 0;
+  }
   function finishQuestion() {
-    var next = tts.n + 1;
-    if (next <= TOTAL) ttsPlay(next, true); else ttsStop();
+    var next = visibleNext(tts.n, 1);
+    if (next) ttsPlay(next, true); else ttsStop();
   }
   function haltAll() {
     tts.token++;
@@ -1928,6 +1999,7 @@ body.has-player footer { padding-bottom: 110px; }
     setOpen(cards[n], true);
     if (auto && !cards[n].classList.contains('hidden')) cards[n].scrollIntoView({ behavior: 'smooth', block: 'start' });
     setMediaSession(n);
+    if (MODE === 'quiz') { var mpq = cards[n].querySelector('.main-point'); if (mpq) mpq.classList.add('revealed'); }
     if (tts.mode === 'mp3') {
       au.src = mp3Src(n);
       au.playbackRate = tts.rate;
@@ -1959,10 +2031,11 @@ body.has-player footer { padding-bottom: 110px; }
   pPlay.innerHTML = ICON_PAUSE;
   pPlay.addEventListener('click', function () { if (tts.paused) ttsResume(); else ttsPause(); });
   document.getElementById('pStop').addEventListener('click', ttsStop);
-  document.getElementById('pNext').addEventListener('click', function () { if (tts.n < TOTAL) ttsPlay(tts.n + 1, true); });
+  document.getElementById('pNext').addEventListener('click', function () { var k = visibleNext(tts.n, 1); if (k) ttsPlay(k, true); });
   document.getElementById('pPrev').addEventListener('click', function () {
     var early = tts.mode === 'mp3' ? au.currentTime < 4 : tts.idx <= 2;
-    if (!early || tts.n <= 1) ttsPlay(tts.n, true); else ttsPlay(tts.n - 1, true);
+    var k = visibleNext(tts.n, -1);
+    if (!early || !k) ttsPlay(tts.n, true); else ttsPlay(k, true);
   });
   document.getElementById('pTitle').addEventListener('click', function () {
     if (tts.n) cards[tts.n].scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1974,6 +2047,36 @@ body.has-player footer { padding-bottom: 110px; }
   });
   window.addEventListener('beforeunload', function () { if (synth) synth.cancel(); });
   setInterval(function () { if (synth && tts.n && tts.mode === 'speech' && !tts.paused && synth.paused) synth.resume(); }, 4000);
+
+
+  /* ---------- Режимы ---------- */
+  var MODE = store.get('hkz-mode') || 'full';
+  if (['full', 'brief', 'quiz'].indexOf(MODE) < 0) MODE = 'full';
+  var modeSeg = document.getElementById('modeSeg');
+  var onlyNew = document.getElementById('onlyNew');
+  function applyMode(m, keepAudio) {
+    MODE = m; store.set('hkz-mode', m);
+    document.body.classList.toggle('brief', m === 'brief');
+    document.body.classList.toggle('quiz', m === 'quiz');
+    modeSeg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
+    document.querySelectorAll('.main-point.revealed').forEach(function (x) { x.classList.remove('revealed'); });
+    if (!keepAudio && tts.n) ttsStop();
+  }
+  modeSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-mode]');
+    if (b) applyMode(b.getAttribute('data-mode'));
+  });
+  onlyNew.checked = store.get('hkz-only-new') === '1';
+  document.body.classList.toggle('only-new', onlyNew.checked);
+  onlyNew.addEventListener('change', function () {
+    document.body.classList.toggle('only-new', onlyNew.checked);
+    store.set('hkz-only-new', onlyNew.checked ? '1' : '0');
+  });
+  epochsBox.addEventListener('click', function (e) {
+    var mp = e.target.closest('.main-point');
+    if (mp && MODE === 'quiz') mp.classList.add('revealed');
+  });
+  applyMode(MODE, true);
 
   /* ---------- Переход по ссылке вида #q15 ---------- */
   function fromHash() {
