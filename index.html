@@ -411,6 +411,8 @@ body.only-new .card.is-learned { display: none; }
 [data-theme="dark"] .card.is-playing .listen-btn { color: #0e171f; }
 .answer p.reading { background: color-mix(in srgb, var(--primary) 9%, transparent); border-radius: 8px; box-shadow: -10px 0 0 color-mix(in srgb, var(--primary) 9%, transparent), 10px 0 0 color-mix(in srgb, var(--primary) 9%, transparent); }
 .answer .main-point.reading { background: linear-gradient(90deg, var(--gold-soft), color-mix(in srgb, var(--primary) 9%, transparent)); box-shadow: none; }
+.pdf-link { display: block; margin: 0 0 18px; padding: 10px 12px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card); font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none; }
+.pdf-link:hover { border-color: var(--primary); }
 .voice-box { margin: 0 0 18px; padding: 12px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card); }
 .voice-box label { display: block; font-family: var(--sans); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.3px; color: var(--muted); margin-bottom: 6px; }
 .voice-box select {
@@ -512,6 +514,7 @@ body.has-player footer { padding-bottom: 110px; }
       <select id="voiceSelect"></select>
       <div class="voice-note" id="voiceNote">Нажми «Слушать» в любом ответе.</div>
     </div>
+    <a class="pdf-link" href="istoriya-kazakhstana-otvety.pdf" download>Скачать все ответы в PDF</a>
     <nav id="toc"></nav>
   </aside>
 
